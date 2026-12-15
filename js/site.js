@@ -180,7 +180,7 @@ const cmdk=document.getElementById('cmdk'),ckq=document.getElementById('ckq'),ck
 const go=sel=>()=>{const el=document.querySelector(sel);el.scrollIntoView({block:sel.startsWith('#')&&!sel.includes(' ')?'start':'center'});flash(el.matches('.job')?el.querySelector('.box'):el)};
 const items=[];
 [['About','#about','var(--pink)'],['Skills','#skills','var(--orange)'],['UX & UI Design','#ux','var(--cyan)'],['Work experience','#experience','var(--violet)'],['Projects','#projects','var(--pink)'],['Education','#education','var(--lime)'],['Contact','#contact','var(--orange)']]
- .forEach(([l,h,c])=>items.push({g:'Sections',l,s:'',c,ic:'#',run:()=>{document.querySelector(h).scrollIntoView()}}));
+ .forEach(([l,h,c])=>items.push({g:'Sections',l,s:'',c,ic:'#',run:()=>{goToId(h.slice(1))}}));
 document.querySelectorAll('.proj[data-id]').forEach(p=>items.push({g:'Projects',l:p.querySelector('h3').textContent,s:p.querySelector('.org').textContent,c:getComputedStyle(p).getPropertyValue('--c')||'var(--pink)',ic:'◆',run:go(`.proj[data-id="${p.dataset.id}"]`)}));
 document.querySelectorAll('.job[data-id]').forEach(j=>items.push({g:'Experience',l:j.querySelector('.co').textContent,s:j.querySelector('h3').firstChild.textContent.trim()+' · '+j.querySelector('.when').textContent,c:'var(--violet)',ic:'●',run:go(`.job[data-id="${j.dataset.id}"]`)}));
 document.querySelectorAll('.sk').forEach(b=>items.push({g:'Skills',l:b.textContent,s:'Show where I used it',c:'var(--orange)',ic:'✦',im:ICON[b.textContent],run:()=>{applyFilter(b.textContent);const el=firstHit('.job');(document.body.classList.contains('filtering')?el:document.getElementById('skills')).scrollIntoView({block:'center'})}}));
@@ -248,7 +248,7 @@ skillTerms.sort((a,b)=>b[0].length-a[0].length);
 const has=(q,words)=>words.some(w=>new RegExp('(^|[^a-z0-9])'+w.replace(/[.+*?^$()[\]{}|\\/]/g,'\\$&')+'($|[^a-z0-9])').test(q));
 const jobName=id=>{const j=JOBS.find(x=>x.id===id);return j?j.co:''};
 const projName=id=>{const p=PROJ.find(x=>x.id===id);return p?p.name+' ('+p.org+')':''};
-const goTo=sel=>()=>{closeChat();setTimeout(()=>{const el=document.querySelector(sel);el.scrollIntoView({block:'start'});flash(el.matches('.job')?el.querySelector('.box'):el)},60)};
+const goTo=sel=>()=>{closeChat();setTimeout(()=>{const el=document.querySelector(sel);if(/^#[\w-]+$/.test(sel)&&el.matches('section.band'))goToId(sel.slice(1));else el.scrollIntoView({block:'start'});flash(el.matches('.job')?el.querySelector('.box'):el)},60)};
 
 function answer(raw){
   const q=norm(raw);
@@ -435,7 +435,7 @@ if(fine.matches&&!reduce.matches){const trail=document.getElementById('trail');c
    spot&&spot.remove();const head=sec.querySelector('.head')||sec.querySelector('.contact');if(head){if(getComputedStyle(head).position==='static')head.style.position='relative';spot=document.createElement('span');spot.className='tour-spot';head.append(spot)}};
  const show=()=>{clearTimeout(timer);tBar.classList.remove('run');
    tStep.textContent=`Stop ${i+1} of ${STOPS.length}`;tTxt.textContent=STOPS[i][1];tNext.textContent=i===STOPS.length-1?'Ask me something':'Next';tSkip.textContent=i===STOPS.length-1?'Done':'Skip tour';
-   document.querySelector(STOPS[i][0]).scrollIntoView({block:'start'});mood(tBud,i===0?'hi':'happy',1500);
+   {const el=document.querySelector(STOPS[i][0]);if(el.matches('section.band')&&el.id)goToId(el.id);else el.scrollIntoView({block:'start'})}mood(tBud,i===0?'hi':'happy',1500);
    const go=()=>{if(!on)return;clearTimeout(timer);removeEventListener('scrollend',go);place();tBar.classList.remove('run');void tBar.offsetWidth;if(i<STOPS.length-1)tBar.classList.add('run')};
    addEventListener('scrollend',go,{once:true});timer=setTimeout(go,reduce.matches?80:1100)};
  tBar.addEventListener('animationend',()=>{if(on&&i<STOPS.length-1){i++;show()}});
@@ -563,7 +563,13 @@ if(fine.matches&&!reduce.matches){const trail=document.getElementById('trail');c
 /* in-page links: scroll with our own code (works inside the Claude preview too) and keep the header offset */
 const scrollPad=()=>parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||84;
 function goToId(id,focus){const t=document.getElementById(id);if(!t)return false;setMenu(false);
-  const y=id==='top'?0:t.getBoundingClientRect().top+scrollY-scrollPad();
+  const a=t.matches('section.band')?(t.querySelector(':scope > .wrap')?.firstElementChild||t):t;
+    let y=0;if(id!=='top'){if(a===t)y=t.getBoundingClientRect().top+scrollY-scrollPad();else{
+      /* land the section's heading just under the bar (and the phone tab row), ignoring its slide-in offset */
+      let dy=0;try{dy=new DOMMatrix(getComputedStyle(a).transform).m42||0}catch(e){}
+      const bar=document.querySelector('.bar'),jb=document.getElementById('jump'),phone=matchMedia('(max-width:600px)').matches;
+      const chrome=bar.offsetHeight+(phone&&jb?jb.offsetHeight:0);
+      y=a.getBoundingClientRect().top-dy+scrollY-chrome-28}}
   scrollTo({top:Math.max(0,y),behavior:reduce.matches?'auto':'smooth'});
   if(focus){if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}return true}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey)return;
