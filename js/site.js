@@ -577,6 +577,33 @@ function trackSection(){trackRaf=0;const line=scrollPad()+24;let id='';for(const
   document.querySelectorAll('.nav a[href^="#"],.jump a').forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('active',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
   const jp=document.querySelector('.jump a.active'),jb=document.getElementById('jump');if(jp&&jb&&jb.offsetParent)jb.scrollTo({left:jp.offsetLeft-(jb.clientWidth-jp.offsetWidth)/2,behavior:'auto'})}
 addEventListener('scroll',()=>{if(!trackRaf)trackRaf=requestAnimationFrame(trackSection)},{passive:true});addEventListener('resize',trackSection);trackSection();
+
+/* first-visit welcome: a greeting that fits the visitor, then Orbi offers the tour */
+{const H=new Date().getHours(),G=H<5?['Up late?','🌙']:H<12?['Good morning!','☀️']:H<17?['Good afternoon!','🌤️']:H<22?['Good evening!','🌆']:['Working late?','🌙'];
+ const qs=new URLSearchParams(location.search),q=(qs.get('from')||qs.get('utm_source')||'').toLowerCase(),ref=document.referrer;
+ const from=/linkedin/.test(q)||/linkedin\.com|lnkd\.in/.test(ref)?'LinkedIn':(/github/.test(q)||/github\.com/.test(ref))?'GitHub':'';
+ let back=false;try{back=localStorage.getItem('sp-seen')==='1';localStorage.setItem('sp-seen','1')}catch(e){}
+ const gr=document.getElementById('greet');
+ if(gr){const msg=back?'Welcome back':from?'Thanks for coming over from <span class="src">'+from+'</span>':'Thanks for stopping by',k=msg.lastIndexOf(' ');
+   gr.innerHTML=G[0]+' '+msg.slice(0,k)+' <span class="nw">'+msg.slice(k+1)+'<span class="gem" aria-hidden="true">'+G[1]+'</span></span>';gr.hidden=false}
+ const oh=document.getElementById('ohello');
+ if(oh){let shown=false,auto=0;
+  const place=()=>{const r=askBtn.getBoundingClientRect();oh.style.setProperty('--ohb',Math.round(innerHeight-r.top+14)+'px');
+    if(oh.hidden)return;const o=oh.getBoundingClientRect(),b=launchBud.getBoundingClientRect();oh.style.setProperty('--tx',Math.round(Math.min(o.width-40,Math.max(18,o.right-(b.left+b.width/2)-8)))+'px')};
+  const hide=()=>{if(oh.hidden||oh.classList.contains('out'))return;clearTimeout(auto);oh.classList.add('out');
+    setTimeout(()=>{oh.hidden=true;oh.classList.remove('out')},reduce.matches?0:300);removeEventListener('scroll',onScroll);removeEventListener('resize',place)};
+  const onScroll=()=>{if(scrollY>innerHeight*.9)hide()};
+  const show=()=>{if(shown||!chat.hidden||!document.getElementById('tour').hidden||scrollY>innerHeight*.6||location.hash.length>1)return;
+    shown=true;try{sessionStorage.setItem('sp-hello','1')}catch(e){}
+    oh.hidden=false;place();mood(launchBud,'hi',2200);addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',place);
+    const arm=()=>{clearTimeout(auto);auto=setTimeout(hide,15000)};arm();
+    oh.addEventListener('pointerenter',()=>clearTimeout(auto));oh.addEventListener('pointerleave',arm);oh.addEventListener('focusin',()=>clearTimeout(auto))};
+  document.getElementById('ohGo').addEventListener('click',()=>{hide();window.startTour()});
+  document.getElementById('ohNo').addEventListener('click',hide);document.getElementById('ohX').addEventListener('click',hide);
+  oh.addEventListener('keydown',e=>{if(e.key==='Escape'){hide();askBtn.focus()}});
+  askBtn.addEventListener('click',hide);document.getElementById('tourBtn').addEventListener('click',hide);
+  let seen=false;try{seen=sessionStorage.getItem('sp-hello')==='1'}catch(e){}
+  if(!seen&&!matchMedia('print').matches)setTimeout(show,1600)}}
 /* copy buttons */
 const status=document.getElementById('copyStatus');
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
