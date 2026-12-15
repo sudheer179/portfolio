@@ -584,8 +584,8 @@ addEventListener('scroll',()=>{if(!trackRaf)trackRaf=requestAnimationFrame(track
  const from=/linkedin/.test(q)||/linkedin\.com|lnkd\.in/.test(ref)?'LinkedIn':(/github/.test(q)||/github\.com/.test(ref))?'GitHub':'';
  let back=false;try{back=localStorage.getItem('sp-seen')==='1';localStorage.setItem('sp-seen','1')}catch(e){}
  const gr=document.getElementById('greet');
- if(gr){const msg=back?'Welcome back':from?'Thanks for coming over from <span class="src">'+from+'</span>':'Thanks for stopping by',k=msg.lastIndexOf(' ');
-   gr.innerHTML=G[0]+' '+msg.slice(0,k)+' <span class="nw">'+msg.slice(k+1)+'<span class="gem" aria-hidden="true">'+G[1]+'</span></span>';gr.hidden=false}
+ if(gr){const [pre,last]=back?['Welcome','back']:from?['Thanks for coming over from','<span class="src">'+from+'</span>']:['Thanks for stopping','by'];
+   gr.innerHTML=G[0]+' '+pre+' <span class="nw">'+last+'<span class="gem" aria-hidden="true">'+G[1]+'</span></span>';gr.hidden=false}
  const oh=document.getElementById('ohello');
  if(oh){let shown=false,auto=0;
   const place=()=>{const r=askBtn.getBoundingClientRect();oh.style.setProperty('--ohb',Math.round(innerHeight-r.top+14)+'px');
