@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sudheer's Tech Park · Welcome!</title>
+<meta name="description" content="A playful amusement-park tour of Sudheer Rao Pulluri's tech stack and projects.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Welcome to Sudheer's Tech Park">
+<meta property="og:description" content="Ride the Ferris wheel of tech, the project roller coaster and more.">
+<meta property="og:url" content="https://sudheer179.github.io/portfolio/park.html">
+<meta property="og:image" content="https://sudheer179.github.io/portfolio/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7cc8ff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* VOICE: a sunny, toy-like amusement park for all ages. IDEA: every ride is a part of Sudheer's work.
+   PICTURE: one wide illustrated park (wheel = tech stack, coaster = projects, balloons = skills).
+   COLOUR: candy sky blue, grass green, and the portfolio's pink/orange/cyan/violet/lime. TYPE: Fredoka.
+   LAYOUT: full-screen scene with a slim top bar and a guide in the corner; phones swipe sideways. */
+@font-face{font-family:"Fredoka";src:url(fonts/fredoka-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Jakarta";src:url(fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes turn{to{--ang:360deg}}
+:root{--ink:#1d1236;--paper:#fffdf6;--pink:#ff5c9a;--orange:#ffab2e;--cyan:#22d3e6;--violet:#8b6cff;--lime:#7ed957;--f:"Fredoka","Jakarta",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{font:500 17px/1.45 var(--f);color:var(--ink);background:#7cc8ff;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+:focus-visible{outline:4px solid #fff;outline-offset:3px;border-radius:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:8px;padding:10px max(12px,env(safe-area-inset-left,0px));padding-top:max(10px,env(safe-area-inset-top,0px))}
+.top a,.top button{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;border:3px solid var(--ink);background:var(--paper);font-weight:700;font-size:1rem;text-decoration:none;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.top a:hover,.top button:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+.top a:active,.top button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.top svg{width:20px;height:20px;flex:none}
+.top .title{margin:0 auto;font-weight:700;font-size:1.15rem;padding:8px 18px;border-radius:999px;background:var(--paper);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);white-space:nowrap}
+.top .title span{color:#c8175d}
+.top .go{background:linear-gradient(90deg,#ffd166,#ff8fb8)}
+.top .nite[aria-pressed="true"]{background:#2b2160;color:#fff}
+@media (max-width:820px){.top .title{display:none}.top .lbl{display:none}.top a,.top button{padding:0 12px}.top .push{margin-left:auto}}
+</style>
+<header class="top">
+  <a href="index.html" aria-label="Back to the portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="lbl">Portfolio</span></a>
+  <p class="title">Welcome to <span>Sudheer's</span> Tech Park!</p>
+  <button type="button" class="go push" id="rideBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span class="lbl">Guided ride</span><span class="sr">Start the guided ride</span></button>
+  <button type="button" id="mapBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span class="lbl">Park map</span><span class="sr">Open the park map</span></button>
+  <button type="button" class="nite" id="nightBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="lbl">Night</span><span class="sr">Night mode</span></button>
+</header>
+
+<style>
+.world{position:fixed;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior:contain}
+.world::-webkit-scrollbar{display:none}
+#scene{display:block;height:100%;width:auto;min-width:100%;aspect-ratio:16/9}
+@media (min-aspect-ratio:5/4){#scene{width:100%;height:100%;aspect-ratio:auto}}
+.hot{cursor:pointer}
+.hot:focus{outline:none}
+.hot:focus-visible .ring-f{stroke:#fff;stroke-width:6;stroke-dasharray:8 6}
+.hot:hover .pop-hint{opacity:1}
+.pop-hint{opacity:0;transition:opacity .2s}
+.cloud{animation:cloud linear infinite}
+@keyframes cloud{from{transform:translateX(-420px)}to{transform:translateX(2000px)}}
+.sunrays{transform-box:fill-box;transform-origin:center;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bob{animation:bob 4.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-22px)}}
+.bulb{animation:blink 1.2s steps(2,jump-none) infinite}
+@keyframes blink{50%{opacity:.35}}
+.flag{transform-box:fill-box;transform-origin:0 50%;animation:flag 1.4s ease-in-out infinite}
+@keyframes flag{50%{transform:skewY(10deg) scaleX(.9)}}
+.star{animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.2}}
+.night-only{opacity:0;transition:opacity 1s}
+.day-only{transition:opacity 1s}
+body.night .night-only{opacity:1}
+body.night .day-only{opacity:0}
+body.night{background:linear-gradient(#0d0a2b 0,#2b2160 55%,#3a5a3a 70%,#2a5a2a 85%,#1f4a22 100%)}
+body.night .cloud{opacity:.3}
+body{background:linear-gradient(#6ec3ff 0,#b8e6ff 55%,#9be37b 70%,#5fc04a 84%,#6fd352 86%,#3a9e35 100%)}
+body.night .bulb{filter:drop-shadow(0 0 6px #ffe38a)}
+.swipe{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:15;padding:10px 18px;border-radius:999px;background:var(--paper);border:3px solid var(--ink);font-weight:700;box-shadow:0 4px 0 var(--ink);animation:nudge 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes nudge{50%{transform:translateX(10px)}}
+@media (min-aspect-ratio:5/4){.swipe{display:none}}
+
+/* ---------- portrait phones & tablets: scene along the bottom, title + zones + guide in the sky ---------- */
+.zones{display:none}
+body.port{background:#6ec3ff}
+body.port.night{background:#0d0a2b}
+body.port .world{display:flex;align-items:flex-end;scroll-snap-type:x mandatory}
+body.port #scene{height:var(--sh);width:auto;min-width:0;aspect-ratio:16/9;flex:none}
+.snap{position:absolute;bottom:0;width:1px;height:1px;scroll-snap-align:center;pointer-events:none}
+body.port .zones{position:fixed;left:0;right:0;top:var(--hh);z-index:19;display:flex;flex-direction:column;align-items:center;gap:10px;padding:4px 12px 0;pointer-events:none}
+.ptitle{margin:0;font:700 clamp(1.35rem,6.4vw,1.9rem)/1.1 var(--f);color:#fff;text-align:center;text-shadow:0 3px 0 #1d1236,2px 0 0 #1d1236,-2px 0 0 #1d1236,0 -2px 0 #1d1236}
+.ptitle span{color:#ffd166}
+.zrow{display:flex;gap:8px;pointer-events:auto}
+.zrow button{min-height:44px;padding:0 14px;border-radius:999px;border:3px solid var(--ink);background:var(--paper);font:700 .95rem var(--f);color:var(--ink);box-shadow:0 4px 0 var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.zrow button[aria-current="true"]{background:linear-gradient(90deg,#ffd166,#ff8fb8)}
+.zrow button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+@media (hover:hover){.zrow button:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}}
+@media (max-width:360px){.zrow button{padding:0 10px;font-size:.88rem}}
+body.port .guide{bottom:auto;top:var(--gt);align-items:flex-start;max-width:calc(100vw - 20px)}
+body.port .guide .bud{--s:54px}
+body.port .bubble{margin:6px 0 0;border-radius:6px 22px 22px 22px;font-size:.95rem}
+body.port .swipe{bottom:auto;top:calc(100dvh - var(--sh) + 14px)}
+@media (max-height:640px),(max-width:340px){body.port .guide .bud{--s:42px}body.port .bubble{font-size:.86rem;padding:10px 12px;line-height:1.35}body.port .bubble .acts{flex-wrap:nowrap;margin-top:8px}body.port .bubble .acts button{min-height:36px;padding:0 10px;white-space:nowrap}.ptitle{font-size:1.2rem}body.port .zones{gap:6px}}
+</style>
+<main class="world" id="world" aria-label="Sudheer's Tech Park. Use the Park map button for a list of every attraction.">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="group" aria-label="Amusement park scene">
+  <defs>
+    <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ec3ff"/><stop offset=".6" stop-color="#b8e6ff"/><stop offset="1" stop-color="#fff3d6"/></linearGradient>
+    <linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0a2b"/><stop offset=".65" stop-color="#2b2160"/><stop offset="1" stop-color="#5b3d8a"/></linearGradient>
+    <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9be37b"/><stop offset="1" stop-color="#5fc04a"/></linearGradient>
+    <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd36a"/><stop offset="1" stop-color="#3fa63a"/></linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd352"/><stop offset="1" stop-color="#3a9e35"/></linearGradient>
+    <radialGradient id="hub" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffb3d1"/><stop offset="1" stop-color="#ff5c9a"/></radialGradient>
+    <radialGradient id="sunG" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff7b0"/><stop offset="1" stop-color="#ffc83d"/></radialGradient>
+    <linearGradient id="path" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7b8"/><stop offset="1" stop-color="#f3c98a"/></linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#skyDay)"/>
+  <rect width="1600" height="900" fill="url(#skyNight)" class="night-only"/>
+  <g id="stars" class="night-only"></g>
+
+  <g class="day-only" transform="translate(1480 120)">
+    <g class="sunrays"><g id="rays"></g></g>
+    <circle r="58" fill="url(#sunG)" stroke="#ffb31a" stroke-width="5"/>
+    <circle cx="-18" cy="-6" r="6" fill="#1d1236"/><circle cx="18" cy="-6" r="6" fill="#1d1236"/>
+    <path d="M-20 14q20 18 40 0" fill="none" stroke="#1d1236" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g class="night-only" transform="translate(1480 120)">
+    <circle r="54" fill="#fff6d8"/><circle cx="22" cy="-14" r="48" fill="#2b2160" opacity=".0"/>
+    <circle cx="-16" cy="-10" r="9" fill="#efe3b8"/><circle cx="14" cy="16" r="12" fill="#efe3b8"/><circle cx="20" cy="-18" r="5" fill="#efe3b8"/>
+  </g>
+
+  <g id="clouds"></g>
+
+  <path d="M0 640 C 180 520 360 560 520 610 C 700 520 900 540 1080 600 C 1260 520 1450 540 1600 610 L1600 900 L0 900Z" fill="url(#hillA)"/>
+  <path d="M0 700 C 240 610 420 650 640 700 C 880 630 1120 650 1300 700 C 1440 650 1540 660 1600 690 L1600 900 L0 900Z" fill="url(#hillB)"/>
+  <rect y="500" width="1600" height="400" fill="#1b1550" opacity=".55" class="night-only"/>
+
+  <g id="bigBalloons"></g>
+  <g id="coaster"></g>
+  <g id="wheel"></g>
+
+  <rect y="770" width="1600" height="130" fill="url(#grass)"/>
+  <path d="M540 900 C 640 840 700 800 800 795 C 900 800 960 840 1060 900Z" fill="url(#path)"/>
+  <rect y="770" width="1600" height="130" fill="#1b1550" opacity=".45" class="night-only"/>
+  <g id="trees"></g>
+  <g id="arch"></g>
+  <g id="booths"></g>
+  <g id="party"></g>
+  <g id="fx"></g>
+</svg>
+</main>
+<div class="zones" id="zones"><p class="ptitle">Sudheer's <span>Tech Park</span></p><div class="zrow" role="group" aria-label="Park areas"><button type="button" data-x="430">🎡 Wheel</button><button type="button" data-x="800">🎪 Gate</button><button type="button" data-x="1250">🎢 Coaster</button></div></div>
+<div class="swipe" id="swipe" aria-hidden="true">Swipe to explore →</div>
+
+<style>
+.guide{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:18;display:flex;align-items:flex-end;gap:10px;max-width:min(460px,calc(100vw - 24px));pointer-events:none}
+.guide .bud{--s:76px;pointer-events:auto;cursor:pointer}
+.bubble{position:relative;pointer-events:auto;padding:14px 16px;border-radius:22px 22px 22px 6px;background:var(--paper);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);font-weight:600;font-size:1.02rem;line-height:1.4;margin-bottom:22px;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.bubble b{color:#c8175d}
+.bubble .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bubble .acts button{min-height:40px;padding:0 14px;border-radius:999px;border:2.5px solid var(--ink);background:#fff;font-weight:700;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.bubble .acts button.pri{background:linear-gradient(90deg,#ffd166,#ff8fb8)}
+.bubble .x{position:absolute;right:-12px;top:-12px;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;cursor:pointer;display:grid;place-items:center;font-weight:800;line-height:1}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.guide.min .bubble{display:none}
+@media (max-width:600px){.guide .bud{--s:60px}.bubble{font-size:.95rem;margin-bottom:14px}}
+</style>
+<aside class="guide" id="guide" aria-label="Park guide">
+  <span class="bud" id="gBud" role="button" tabindex="0" aria-label="Talk to the park guide"><span class="shadow"></span><span class="fl"><span class="blob"></span><span class="hand"></span><span class="face"><span class="eyes"><span class="eye"></span><span class="eye"></span></span><span class="mouth"></span></span><span class="zz">z</span></span></span>
+  <div class="bubble" id="bubble" aria-live="polite"><button class="x" type="button" id="bubX" aria-label="Hide the guide's message">×</button><div id="bubTxt"></div><div class="acts" id="bubActs"></div></div>
+</aside>
+
+<style>
+dialog.pop{width:min(520px,calc(100% - 24px));max-width:none;max-height:min(86dvh,720px);padding:0;border:4px solid var(--ink);border-radius:30px;background:var(--paper);color:var(--ink);box-shadow:0 10px 0 var(--ink),0 40px 80px -20px rgba(0,0,0,.5);overflow:hidden}
+dialog.pop[open]{display:flex;flex-direction:column;animation:popin .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes popin{from{transform:scale(.5) rotate(-6deg);opacity:0}}
+dialog.pop::backdrop{background:rgba(20,10,50,.45);backdrop-filter:blur(3px)}
+.p-head{position:relative;display:flex;align-items:center;gap:14px;padding:20px 22px;background:var(--c,#ffd166);border-bottom:4px solid var(--ink)}
+.p-ic{flex:none;width:68px;height:68px;border-radius:22px;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;box-shadow:0 4px 0 var(--ink);animation:wiggle 2.4s ease-in-out infinite}
+.p-ic img{width:44px;height:44px}
+.p-ic span{font-weight:700;font-size:1.5rem}
+@keyframes wiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.06)}}
+.p-head small{display:block;font-weight:700;font-size:.85rem;opacity:.85}
+.p-head h2{margin:0;font-size:1.6rem;line-height:1.1;font-weight:700;padding-right:36px}
+.p-x{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;border:3px solid var(--ink);background:#fff;cursor:pointer;font-weight:800;font-size:1.2rem;display:grid;place-items:center}
+.p-body{padding:18px 22px 22px;overflow-y:auto}
+.p-body p{margin:0 0 10px}
+.p-body .kid{font-size:1.05rem;padding:12px 14px;border-radius:16px;background:#fff;border:2.5px dashed #c9bfe8}
+.p-body h3{margin:14px 0 6px;font-size:1.05rem}
+.p-body ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.chipz{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0!important}
+.chipz li{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#fff;border:2.5px solid var(--ink);font-weight:700;font-size:.92rem}
+.chipz img{width:18px;height:18px}
+.p-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.p-acts a,.p-acts button{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;border:3px solid var(--ink);background:#fff;font-weight:700;text-decoration:none;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.p-acts .pri{background:linear-gradient(90deg,#ffd166,#ff8fb8)}
+.map-list{list-style:none;padding:0!important;display:grid!important;gap:8px!important}
+.map-list button{width:100%;text-align:left;display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 14px;border-radius:18px;border:3px solid var(--ink);background:#fff;font-weight:700;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.map-list i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;color:#fff;font-weight:800}
+.map-list small{display:block;font-weight:500;opacity:.75}
+@media (max-width:600px){dialog.pop{width:100%;margin:auto 0 0;border-radius:30px 30px 0 0;max-height:90dvh}}
+.toastf{position:fixed;left:50%;top:76px;translate:-50% 0;z-index:30;max-width:calc(100vw - 24px);padding:14px 20px;border-radius:22px;border:3px solid var(--ink);background:var(--paper);font-weight:700;box-shadow:0 5px 0 var(--ink);text-align:center;animation:toastf 3.6s ease forwards}
+.toastf b{color:#c8175d}
+@keyframes toastf{0%{opacity:0;transform:translateY(-14px) scale(.9)}8%,85%{opacity:1;transform:none}100%{opacity:0}}
+.bud{--s:56px;--ink:#14091f;position:relative;width:var(--s);height:var(--s);flex:none;display:grid;place-items:center}
+.bud .shadow{position:absolute;left:18%;right:18%;bottom:-9%;height:13%;border-radius:50%;background:radial-gradient(closest-side,rgba(10,4,20,.55),transparent);animation:shadowb 3.4s ease-in-out infinite}
+.bud .fl{position:absolute;inset:0;display:grid;place-items:center;animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6%)}}
+@keyframes shadowb{50%{transform:scaleX(.82);opacity:.6}}
+.bud .blob{position:absolute;inset:0;border-radius:42% 58% 55% 45% / 48% 42% 58% 52%;
+  background:
+    radial-gradient(ellipse 24% 15% at 32% 22%,#fff,rgba(255,255,255,.85) 35%,rgba(255,255,255,0) 75%),
+    radial-gradient(circle at 62% 22%,rgba(255,255,255,.35),transparent 18%),
+    radial-gradient(circle at 72% 90%,rgba(70,30,140,.3),transparent 48%),
+    radial-gradient(circle at 50% 50%,transparent 58%,rgba(255,255,255,.28) 72%,transparent 80%),
+    conic-gradient(from var(--ang),#ff5fa0,#ffb84d,#9ef07a,#3ee9f0,#9d8cff,#ff5fa0);
+  box-shadow:inset calc(var(--s)*-.08) calc(var(--s)*-.12) calc(var(--s)*.22) rgba(60,25,120,.32),inset calc(var(--s)*.05) calc(var(--s)*.06) calc(var(--s)*.1) rgba(255,255,255,.55),0 calc(var(--s)*.16) calc(var(--s)*.4) calc(var(--s)*-.12) #ff5c9a99;
+  animation:morph 7s ease-in-out infinite,turn 6s linear infinite}
+@keyframes morph{0%,100%{border-radius:42% 58% 55% 45% / 48% 42% 58% 52%}33%{border-radius:58% 42% 45% 55% / 55% 58% 42% 45%}66%{border-radius:50% 50% 60% 40% / 40% 55% 45% 60%}}
+.bud .face{position:relative;display:flex;flex-direction:column;align-items:center;gap:calc(var(--s)*.05);margin-top:calc(var(--s)*.04);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.bud .eyes{position:relative;display:flex;gap:calc(var(--s)*.15);transform:translate(var(--ex,0px),var(--ey,0px));transition:transform .25s ease-out}
+.bud .eye{width:calc(var(--s)*.14);height:calc(var(--s)*.2);border-radius:50%;background:var(--ink);position:relative;animation:blink 5s infinite;transition:height .25s,width .25s,border-radius .25s,transform .25s}
+.bud .eye::after{content:"";position:absolute;width:36%;height:28%;border-radius:50%;background:#fff;top:16%;left:20%}
+.bud .eye+.eye{animation-delay:.04s}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.bud .mouth{width:calc(var(--s)*.18);height:calc(var(--s)*.08);border:calc(var(--s)*.035) solid var(--ink);border-top:0;border-radius:0 0 999px 999px;transition:all .3s cubic-bezier(.3,1.4,.5,1)}
+.bud .hand{position:absolute;right:-8%;top:52%;width:28%;height:20%;border-radius:999px;transform-origin:10% 60%;transform:rotate(30deg) scale(0);
+  background:radial-gradient(ellipse 40% 30% at 35% 30%,rgba(255,255,255,.8),transparent 70%),linear-gradient(135deg,#3ee9f0,#9d8cff);box-shadow:inset -2px -3px 5px rgba(60,25,120,.3);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.bud .zz{position:absolute;right:-8%;top:-16%;font:800 calc(var(--s)*.28)/1 var(--f);color:var(--violet);opacity:0;pointer-events:none}
+/* moods */
+.bud.m-hi .eye{transform:scale(1.15)}
+.bud.m-hi .mouth{width:calc(var(--s)*.13);height:calc(var(--s)*.13);border:calc(var(--s)*.035) solid var(--ink);border-radius:50%}
+.bud.m-hi .hand,.ask:hover .bud .hand,.ask:focus-visible .bud .hand{transform:rotate(-10deg) scale(1);animation:wave .9s ease-in-out 2}
+@keyframes wave{0%,100%{transform:rotate(-10deg) scale(1)}25%{transform:rotate(-45deg) scale(1)}75%{transform:rotate(15deg) scale(1)}}
+.bud.m-happy .fl{animation:hop .6s cubic-bezier(.3,1.6,.5,1),bob 3.4s ease-in-out .6s infinite}
+@keyframes hop{30%{transform:translateY(-14%) scale(1.06,.94)}60%{transform:translateY(0) scale(.96,1.04)}}
+.bud.m-happy .eye{height:calc(var(--s)*.1);border-radius:999px 999px 0 0;background:transparent;border:calc(var(--s)*.04) solid var(--ink);border-bottom:0;animation:none}
+.bud.m-happy .eye::after,.bud.m-sleep .eye::after,.bud.m-think .eye::after{opacity:0}
+.bud.m-happy .mouth{width:calc(var(--s)*.24);height:calc(var(--s)*.12);background:var(--ink);border-width:0;border-radius:0 0 999px 999px}
+.bud.m-think .blob{animation:morph 1.6s ease-in-out infinite,turn 1.4s linear infinite}
+.bud.m-think .eyes{--ex:calc(var(--s)*.06)!important;--ey:calc(var(--s)*-.07)!important}
+.bud.m-think .eye{height:calc(var(--s)*.15)}
+.bud.m-think .mouth{width:calc(var(--s)*.1);height:0;border-radius:0;transform:translateX(calc(var(--s)*.05))}
+.bud.m-unsure .face{transform:rotate(-10deg)}
+.bud.m-unsure .eye:first-child{height:calc(var(--s)*.15)}
+.bud.m-unsure .mouth{width:calc(var(--s)*.16);height:calc(var(--s)*.05);border-radius:999px 999px 0 0;border:calc(var(--s)*.035) solid var(--ink);border-bottom:0;transform:translateY(calc(var(--s)*.03))}
+.bud.m-sleep .fl{animation:bob 5s ease-in-out infinite}
+.bud.m-sleep .blob{animation:morph 12s ease-in-out infinite,turn 20s linear infinite;filter:saturate(.75) brightness(.92)}
+.bud.m-sleep .eyes{--ex:0px!important;--ey:calc(var(--s)*.03)!important}
+.bud.m-sleep .eye{height:calc(var(--s)*.035);width:calc(var(--s)*.15);border-radius:999px;animation:none}
+.bud.m-sleep .mouth{width:calc(var(--s)*.08);height:calc(var(--s)*.06);border-radius:50%;border:calc(var(--s)*.03) solid var(--ink)}
+.bud.m-sleep .zz{animation:zz 2.6s ease-in-out infinite}
+@keyframes zz{0%{opacity:0;transform:translate(0,4px) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(8px,-14px) scale(1.1)}}
+
+</style>
+<dialog class="pop" id="pop" aria-labelledby="pTitle">
+  <div class="p-head"><div class="p-ic" id="pIc" aria-hidden="true"></div><div><small id="pKick"></small><h2 id="pTitle"></h2></div><button class="p-x" type="button" id="pX" aria-label="Close">×</button></div>
+  <div class="p-body" id="pBody" tabindex="0"></div>
+</dialog>
+<p class="sr" aria-live="polite" id="live"></p>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const S=(tag,attrs={},parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.append(e);return e};
+const H=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const COL=['#ff5c9a','#ffab2e','#22d3e6','#8b6cff','#7ed957','#ff7a59'];
+
+/* ---------- content: only facts from Sudheer's resume and portfolio ---------- */
+const TECH=[
+ {k:'React',ic:'react',c:'#7fe3ff',kid:'React builds web pages out of small reusable pieces, a bit like LEGO bricks.',where:"St. Jude Children's Research Hospital and Shake Shack"},
+ {k:'Angular',ic:'angular',c:'#ffb3c6',kid:'Angular is a big toolbox for building large web apps that stay organised.',where:'Shake Shack, LabCorp, Baxter and Progressive'},
+ {k:'Vue.js',ic:'vuejs',c:'#a8f0c6',kid:'Vue is a friendly tool for making parts of a web page come alive.',where:'Baxter International Healthcare'},
+ {k:'Next.js',ic:'nextjs',c:'#e2dcff',kid:'Next.js makes React pages load super fast and helps search engines find them.',where:"St. Jude Children's Research Hospital"},
+ {k:'TypeScript',ic:'typescript',c:'#b9d9ff',kid:'TypeScript is JavaScript with labels on everything, so mistakes get caught early.',where:"St. Jude, LabCorp and Baxter"},
+ {k:'Node.js',ic:'nodejs',c:'#c8f2a6',kid:'Node.js runs JavaScript on servers, the computers behind the website.',where:"St. Jude, Shake Shack, LabCorp, Baxter and Intermountain"},
+ {k:'GraphQL',ic:'graphql',c:'#ffc2e8',kid:'GraphQL lets an app ask for exactly the data it needs in one question.',where:"St. Jude and Shake Shack"},
+ {k:'Figma',ic:'figma',c:'#ffd9a8',kid:'Figma is where designers draw screens before they are built.',where:"St. Jude, Shake Shack, Baxter and Intermountain"}];
+const PROJ=[
+ {k:'Donation Platform',org:"St. Jude Children's Research Hospital",short:'St. Jude',c:'#ff5c9a',ic:'S',kid:'Helps people give money to a hospital that cares for children.',pts:["Builds the giving pages with React, Next.js and TypeScript","Card, bank, digital wallet, one-time and monthly gifts","Made accessible (WCAG 2.1 AA) so everyone can use it"],url:'https://www.stjude.org/donate/donate-to-st-jude.html',id:'psj'},
+ {k:'Ordering Screens Migration',org:'Shake Shack',short:'Shake Shack',c:'#ffab2e',ic:'SS',kid:'Swapped old ordering screens for new React ones, one piece at a time.',pts:["Moved the screens onto GraphQL with Apollo Client","One typed query replaced calls to three services per screen","Each swap shipped without breaking checkout"],url:'https://shakeshack.com/',id:'pss'},
+ {k:'Cross-Platform Mobile App',org:'Intermountain Health Care',short:'Intermountain',c:'#7ed957',ic:'I',kid:'One app that works on both iPhone and Android.',pts:["Built with React Native","Maps, push notifications and live data","Shipped to both app stores from one codebase"],url:'https://intermountainhealthcare.org/',id:'pih'},
+ {k:'In-Store Ordering App',org:'Shake Shack',short:'In-store',c:'#22d3e6',ic:'K',kid:'Shows the kitchen new orders the moment they come in.',pts:["Built with Angular 16, NgRx and RxJS","Live order-queue updates fed by Kafka events","Internal app, not public"],id:'pssa'},
+ {k:'Patient Records Platform',org:'LabCorp',short:'LabCorp',c:'#8b6cff',ic:'L',kid:'Helps lab staff and doctors look up patient results.',pts:["Built with Angular 12, NgRx and RxJS","Collapsed four or five calls per screen into one","Internal app, not public"],id:'plc'},
+ {k:'Medical Device Hierarchy',org:'Baxter International Healthcare',short:'Baxter',c:'#ff7a59',ic:'B',kid:'A giant family tree of medical devices that scrolls smoothly.',pts:["Angular CDK tree with thousands of nodes","Vue.js micro-frontends inside an Angular shell","Internal app, not public"],id:'pbx'}];
+const BALLOONS=[
+ {k:'Testing',c:'#ff5c9a',c2:'#ffd166',kid:'Tests are little robots that check the app still works after every change.',list:[['Jest','jest'],['React Testing Library'],['Cypress','cypressio'],['Playwright','playwright'],['Karma','karma'],['Jasmine','jasmine']]},
+ {k:'Cloud',c:'#22d3e6',c2:'#8b6cff',kid:'The cloud is lots of computers far away that run websites for us.',list:[['AWS','amazonwebservices'],['Azure','azure'],['GCP','googlecloud'],['Docker','docker'],['Kubernetes','kubernetes']]},
+ {k:'Design & access',c:'#7ed957',c2:'#ffab2e',kid:'Good design means everyone can use the site, including people who use screen readers or a keyboard.',list:[['Figma','figma'],['Storybook','storybook'],['Tailwind CSS','tailwindcss'],['WCAG 2.1 AA'],['Responsive Design']]}];
+const FACTS=["Sudheer has been building websites for <b>10+ years</b>!","He has worked at <b>7 companies</b> in healthcare, retail and insurance.","He makes sites that <b>everyone can use</b>, following WCAG 2.1 AA.","He has a <b>Master's in Computer Science</b> from Texas A&amp;M University–Commerce (2018).","He uses AI helpers, <b>Claude AI and GitHub Copilot</b>, to build faster.","He builds apps for <b>iPhone and Android</b> with React Native.","Today he works at <b>St. Jude Children's Research Hospital</b>.","His Bachelor's is from <b>JNTU Hyderabad</b> (2016)."];
+
+/* ---------- popup ---------- */
+const pop=$('pop'),pBody=$('pBody');let popBack=null;
+function openPop({kick,title,c,icon,iconText,build}){popBack=document.activeElement;$('pKick').textContent=kick||'';$('pTitle').textContent=title;pop.style.setProperty('--c',c||'#ffd166');
+  const ic=$('pIc');ic.innerHTML='';if(icon){const im=H('img');im.src='icons/'+icon+'.svg';im.alt='';ic.append(im)}else ic.append(H('span','',iconText||'★'));
+  pBody.innerHTML='';build(pBody);pop.showModal();pBody.scrollTop=0;cheer()}
+$('pX').addEventListener('click',()=>pop.close());pop.addEventListener('click',e=>{if(e.target===pop)pop.close()});
+pop.addEventListener('close',()=>{if(popBack&&document.contains(popBack))popBack.focus({preventScroll:true})});
+const acts=(box,list)=>{const d=H('div','p-acts');list.forEach(([t,fn,href,pri])=>{let b;if(href){b=H('a',pri?'pri':'',t);b.href=href;if(/^http/.test(href)){b.target='_blank';b.rel='noopener'}}else{b=H('button',pri?'pri':'',t);b.type='button';b.addEventListener('click',fn)}d.append(b)});box.append(d)};
+function techPop(t){openPop({kick:'Ferris Wheel of Tech',title:t.k,c:t.c,icon:t.ic,build:b=>{b.append(H('p','kid',t.kid));b.append(H('h3','','Where Sudheer used it'));b.append(H('p','',t.where+'.'));acts(b,[['Back to the park',()=>pop.close(),null,true],['See it in the portfolio',null,'index.html#skills']])}})}
+function projPop(p){openPop({kick:'Project Coaster · '+p.org,title:p.k,c:p.c,iconText:p.ic,build:b=>{b.append(H('p','kid',p.kid));b.append(H('h3','','Highlights'));const ul=H('ul');p.pts.forEach(x=>ul.append(H('li','',x)));b.append(ul);
+  const a=[['Back to the park',()=>pop.close(),null,true],['Read the case study',null,'index.html#projects']];if(p.url)a.push(['Visit the live site ↗',null,p.url]);acts(b,a)}})}
+function balloonPop(bl){openPop({kick:'Skill Balloon',title:bl.k,c:bl.c,iconText:'✦',build:b=>{b.append(H('p','kid',bl.kid));b.append(H('h3','','In the basket'));const ul=H('ul','chipz');bl.list.forEach(([n,ic])=>{const li=H('li');if(ic){const im=H('img');im.src='icons/'+ic+'.svg';im.alt='';li.append(im)}li.append(n);ul.append(li)});b.append(ul);acts(b,[['Back to the park',()=>pop.close(),null,true],['All skills',null,'index.html#skills']])}})}
+function ticketPop(){openPop({kick:'Ticket Booth',title:"Grab Sudheer's resume",c:'#ffd166',iconText:'PDF',build:b=>{b.append(H('p','kid','Your free ticket! It is Sudheer\'s resume as a PDF.'));acts(b,[['Download resume',null,'Sudheer-Rao-Pulluri-Resume.pdf',true],['Back to the park',()=>pop.close()]]);b.querySelector('a').setAttribute('download','')}})}
+function prizePop(){openPop({kick:'Prize Booth',title:'Say hello to Sudheer',c:'#a8f0c6',iconText:'✉',build:b=>{b.append(H('p','kid','Everyone wins here! Send Sudheer a message about front-end roles or projects.'));const ul=H('ul');ul.append(H('li','','Email: sudheerrao179@gmail.com'),H('li','','LinkedIn: linkedin.com/in/sudeer-p-200569186'));b.append(ul);
+  acts(b,[['Email Sudheer',null,'mailto:sudheerrao179@gmail.com',true],['Open LinkedIn',null,'https://www.linkedin.com/in/sudeer-p-200569186'],['Back to the park',()=>pop.close()]])}})}
+function mapPop(){openPop({kick:'Park map',title:'Where do you want to go?',c:'#b9d9ff',iconText:'⌖',build:b=>{const ul=H('ul','map-list');
+  const add=(label,sub,color,glyph,fn)=>{const li=H('li'),bt=H('button');bt.type='button';const i=H('i','',glyph);i.style.background=color;const d=H('span');d.append(label);d.append(H('small','',sub));bt.append(i,d);bt.addEventListener('click',()=>{pop.close();setTimeout(fn,80)});li.append(bt);ul.append(li)};
+  TECH.forEach(t=>add('Ferris wheel: '+t.k,'Tech stack','#ff5c9a','◎',()=>techPop(t)));
+  PROJ.forEach(p=>add('Coaster car: '+p.k,p.org,p.c,'▶',()=>projPop(p)));
+  BALLOONS.forEach(bl=>add('Balloon: '+bl.k,'Skills',bl.c,'○',()=>balloonPop(bl)));
+  add('Ticket booth','Download the resume','#ffab2e','✓',ticketPop);add('Prize booth','Contact Sudheer','#7ed957','✉',prizePop);
+  add('Pop a balloon','Hear a fun fact','#8b6cff','✦',()=>fact());b.append(ul)}})}
+$('mapBtn').addEventListener('click',mapPop);
+
+/* ---------- toast + fun facts ---------- */
+let fi=0;function toast(html){document.querySelectorAll('.toastf').forEach(t=>t.remove());const t=H('div','toastf');t.setAttribute('role','status');t.innerHTML=html;document.body.append(t);setTimeout(()=>t.remove(),3700)}
+function fact(){toast('Fun fact: '+FACTS[fi++%FACTS.length]);cheer()}
+
+/* ---------- decorative scenery ---------- */
+for(let i=0;i<12;i++){const a=i*30;S('rect',{x:-4,y:-100,width:8,height:26,rx:4,fill:'#ffc83d',transform:`rotate(${a})`},$('rays'))}
+for(let i=0;i<70;i++)S('circle',{cx:Math.random()*1600,cy:Math.random()*520,r:Math.random()*2+1,fill:'#fff',class:'star',style:`animation-delay:${(Math.random()*2.4).toFixed(2)}s`},$('stars'));
+const cloud=(x,y,s,d,delay)=>{const g=S('g',{class:'cloud',style:`animation-duration:${d}s;animation-delay:-${delay}s`},$('clouds'));const c=S('g',{transform:`translate(${x} ${y}) scale(${s})`,opacity:.95},g);
+  [[0,0,46],[44,-18,40],[86,0,44],[42,14,40]].forEach(([cx,cy,r])=>S('circle',{cx,cy,r,fill:'#fff'},c))};
+cloud(0,120,1,70,10);cloud(0,230,.7,90,45);cloud(0,80,.55,110,80);cloud(0,300,.85,80,30);
+const tree=(x,s)=>{const g=S('g',{transform:`translate(${x} 790) scale(${s})`},$('trees'));S('rect',{x:-7,y:-50,width:14,height:52,rx:5,fill:'#a0643a'},g);[[0,-80,40,'#3fae4a'],[-26,-58,28,'#52c45a'],[26,-58,28,'#52c45a'],[0,-104,26,'#6fd36a']].forEach(([cx,cy,r,f])=>S('circle',{cx,cy,r,fill:f},g))};
+[30,560,1590].forEach((x,i)=>tree(x,[1,.75,.95][i]));
+const lamp=x=>{const g=S('g',{},$('trees'));S('rect',{x:x-3,y:690,width:6,height:100,fill:'#3b2f63'},g);S('circle',{cx:x,cy:686,r:12,fill:'#ffe38a',class:'bulb'},g)};[620,985].forEach(lamp);
+
+/* ---------- Ferris wheel of tech ---------- */
+const W={cx:430,cy:385,R:225};const wg=$('wheel');
+S('path',{d:`M${W.cx-160} 790 L${W.cx} ${W.cy} L${W.cx+160} 790`,fill:'none',stroke:'#3b2f63','stroke-width':16,'stroke-linejoin':'round'},wg);
+S('path',{d:`M${W.cx-110} 680 L${W.cx+110} 680`,stroke:'#3b2f63','stroke-width':10},wg);
+S('rect',{x:W.cx-200,y:778,width:400,height:22,rx:8,fill:'#ff5c9a',stroke:'#1d1236','stroke-width':4},wg);
+const rot=S('g',{},wg);
+S('circle',{cx:W.cx,cy:W.cy,r:W.R,fill:'none',stroke:'#ff5c9a','stroke-width':12},rot);
+S('circle',{cx:W.cx,cy:W.cy,r:W.R-34,fill:'none',stroke:'#ffab2e','stroke-width':6},rot);
+for(let i=0;i<16;i++){const a=i*Math.PI/8;S('line',{x1:W.cx,y1:W.cy,x2:W.cx+Math.cos(a)*W.R,y2:W.cy+Math.sin(a)*W.R,stroke:i%2?'#22d3e6':'#8b6cff','stroke-width':5},rot)}
+for(let i=0;i<32;i++){const a=i*Math.PI/16;S('circle',{cx:W.cx+Math.cos(a)*W.R,cy:W.cy+Math.sin(a)*W.R,r:6,fill:['#fff7b0','#ffd6e7','#c6f6ff'][i%3],class:'bulb',style:`animation-delay:${(i%4)*.3}s`},rot)}
+S('circle',{cx:W.cx,cy:W.cy,r:40,fill:'url(#hub)',stroke:'#1d1236','stroke-width':5},wg);
+const ht=S('text',{x:W.cx,y:W.cy+12,'text-anchor':'middle','font-family':'Fredoka','font-weight':700,'font-size':34,fill:'#1d1236'},wg);ht.textContent='SP';
+const cabins=TECH.map((t,i)=>{const g=S('g',{class:'hot',role:'button',tabindex:0,'aria-label':`Ferris wheel cabin: ${t.k}. Learn about it`},wg);
+  const sw=S('g',{},g);S('line',{x1:0,y1:0,x2:0,y2:18,stroke:'#1d1236','stroke-width':4},sw);
+  S('path',{d:'M-42 18 h84 l-10 -12 h-64z',fill:COL[i%6],stroke:'#1d1236','stroke-width':4,'stroke-linejoin':'round'},sw);
+  S('rect',{x:-38,y:18,width:76,height:62,rx:16,fill:t.c,stroke:'#1d1236','stroke-width':4,class:'ring-f'},sw);
+  S('rect',{x:-24,y:28,width:48,height:42,rx:12,fill:'#fff',stroke:'#1d1236','stroke-width':3},sw);
+  S('image',{href:`icons/${t.ic}.svg`,x:-17,y:32,width:34,height:34},sw);
+  const lab=S('g',{class:'pop-hint'},sw);S('rect',{x:-56,y:86,width:112,height:30,rx:15,fill:'#fff',stroke:'#1d1236','stroke-width':3},lab);const tx=S('text',{x:0,y:107,'text-anchor':'middle','font-family':'Fredoka','font-weight':700,'font-size':18,fill:'#1d1236'},lab);tx.textContent=t.k;
+  g.addEventListener('click',()=>techPop(t));return {g,sw}});
+let wA=0,hoverWheel=false;wg.addEventListener('pointerenter',()=>hoverWheel=true);wg.addEventListener('pointerleave',()=>hoverWheel=false);
+
+/* ---------- Project roller coaster ---------- */
+const cg=$('coaster');
+const TRACK='M960 752 C1010 752 1020 330 1090 330 C1160 330 1170 600 1250 600 L1330 600 A90 90 0 0 0 1330 420 A90 90 0 0 0 1330 600 L1360 600 C1420 600 1440 430 1500 430 C1560 430 1572 700 1540 752 C1520 778 1000 778 980 772 C966 768 955 758 960 752Z';
+const sup=S('g',{},cg);
+const tp=S('path',{d:TRACK,fill:'none',stroke:'#8b6cff','stroke-width':14,'stroke-linejoin':'round'},cg);
+S('path',{d:TRACK,fill:'none',stroke:'#fff','stroke-width':4,'stroke-dasharray':'4 14'},cg);
+const L=tp.getTotalLength();
+for(let d=0;d<L;d+=34){const p=tp.getPointAtLength(d);if(p.y<745&&!(p.x>1238&&p.x<1422&&p.y<600))S('line',{x1:p.x,y1:p.y+6,x2:p.x,y2:790,stroke:'#c9bfe8','stroke-width':5},sup)}
+[1240,1420].forEach(x=>S('line',{x1:x,y1:600,x2:x,y2:790,stroke:'#c9bfe8','stroke-width':6},sup));
+const station=S('g',{class:'hot',role:'button',tabindex:0,'aria-label':'Project coaster station sign. See all projects',transform:'translate(1110 690)'},cg);
+S('rect',{x:-82,y:-38,width:164,height:62,rx:16,fill:'#fff',stroke:'#1d1236','stroke-width':4,class:'ring-f'},station);
+[['PROJECT',-10],['COASTER',16]].forEach(([t,y])=>{const e=S('text',{x:0,y,'text-anchor':'middle','font-family':'Fredoka','font-weight':700,'font-size':22,fill:'#8b6cff'},station);e.textContent=t});
+S('rect',{x:-5,y:24,width:10,height:40,fill:'#1d1236'},station);
+station.addEventListener('click',()=>openPop({kick:'Project Coaster',title:'All aboard! Pick a project',c:'#e2dcff',iconText:'▶',build:b=>{const ul=H('ul','map-list');PROJ.forEach(p=>{const li=H('li'),bt=H('button');bt.type='button';const i=H('i','',p.ic);i.style.background=p.c;const d=H('span');d.append(p.k);d.append(H('small','',p.org));bt.append(i,d);bt.addEventListener('click',()=>{pop.close();setTimeout(()=>projPop(p),80)});li.append(bt);ul.append(li)});b.append(ul)}}));
+const cars=PROJ.map((p,i)=>{const g=S('g',{class:'hot',role:'button',tabindex:0,'aria-label':`Coaster car: ${p.k} at ${p.org}. Learn about it`},cg);const b=S('g',{},g);
+  S('rect',{x:-26,y:-30,width:52,height:30,rx:10,fill:p.c,stroke:'#1d1236','stroke-width':4,class:'ring-f'},b);
+  S('circle',{cx:-14,cy:2,r:7,fill:'#1d1236'},b);S('circle',{cx:14,cy:2,r:7,fill:'#1d1236'},b);
+  S('circle',{cx:0,cy:-40,r:11,fill:'#ffd9a8',stroke:'#1d1236','stroke-width':3},b);S('circle',{cx:-4,cy:-42,r:1.8,fill:'#1d1236'},b);S('circle',{cx:4,cy:-42,r:1.8,fill:'#1d1236'},b);
+  const t=S('text',{x:0,y:-9,'text-anchor':'middle','font-family':'Fredoka','font-weight':700,'font-size':15,fill:'#fff',stroke:'#1d1236','stroke-width':3,'paint-order':'stroke'},b);t.textContent=p.ic;
+  const lab=S('g',{class:'pop-hint'},b);S('rect',{x:-62,y:-86,width:124,height:28,rx:14,fill:'#fff',stroke:'#1d1236','stroke-width':3},lab);const tx=S('text',{x:0,y:-66,'text-anchor':'middle','font-family':'Fredoka','font-weight':700,'font-size':16,fill:'#1d1236'},lab);tx.textContent=p.short;
+  g.addEventListener('click',()=>projPop(p));return {g,b}});
+let cS=0,cV=170,hoverTrain=false;cars.forEach(c=>{c.g.addEventListener('pointerenter',()=>hoverTrain=true);c.g.addEventListener('pointerleave',()=>hoverTrain=false);c.g.addEventListener('focus',()=>hoverTrain=true);c.g.addEventListener('blur',()=>hoverTrain=false)});
+
+/* ---------- Skill hot-air balloons ---------- */
+const bb=$('bigBalloons');
+[[700,170,0],[930,110,1.4],[1210,190,2.6]].forEach(([x,y,delay],i)=>{const d=BALLOONS[i];const o=S('g',{transform:`translate(${x} ${y})`},bb);const g=S('g',{class:'bob hot',role:'button',tabindex:0,'aria-label':`Skill balloon: ${d.k}. See the skills`,style:`animation-delay:-${delay}s`},o);
+  S('path',{d:'M0 -78 C 58 -78 70 -20 46 18 C 32 40 14 52 10 62 L-10 62 C -14 52 -32 40 -46 18 C -70 -20 -58 -78 0 -78Z',fill:d.c,stroke:'#1d1236','stroke-width':4,class:'ring-f'},g);
+  S('path',{d:'M0 -78 C 26 -60 26 30 10 62 L-10 62 C -26 30 -26 -60 0 -78Z',fill:d.c2,stroke:'#1d1236','stroke-width':3},g);
+  S('ellipse',{cx:-22,cy:-46,rx:10,ry:16,fill:'#fff',opacity:.55},g);
+  S('line',{x1:-9,y1:62,x2:-16,y2:86,stroke:'#1d1236','stroke-width':3},g);S('line',{x1:9,y1:62,x2:16,y2:86,stroke:'#1d1236','stroke-width':3},g);
+  S('rect',{x:-22,y:84,width:44,height:28,rx:6,fill:'#c98a4b',stroke:'#1d1236','stroke-width':4},g);
+  const lab=S('g',{},g);S('rect',{x:-70,y:118,width:140,height:30,rx:15,fill:'#fff',stroke:'#1d1236','stroke-width':3},lab);const t=S('text',{x:0,y:139,'text-anchor':'middle','font-family':'Fredoka','font-weight':700,'font-size':17,fill:'#1d1236'},lab);t.textContent=d.k;
+  g.addEventListener('click',()=>balloonPop(d))});
+
+/* ---------- Entrance arch ---------- */
+const ag=$('arch');
+[[700,0],[900,1]].forEach(([x])=>{S('rect',{x:x-16,y:560,width:32,height:232,rx:8,fill:'#ff5c9a',stroke:'#1d1236','stroke-width':4},ag);for(let y=580;y<780;y+=26)S('rect',{x:x-16,y,width:32,height:12,fill:'#fff',opacity:.6},ag)});
+S('path',{d:'M684 566 C 700 450 900 450 916 566',fill:'none',stroke:'#ffab2e','stroke-width':22,'stroke-linecap':'round'},ag);
+S('path',{d:'M684 566 C 700 450 900 450 916 566',fill:'none',stroke:'#1d1236','stroke-width':4,'stroke-dasharray':'0 26','stroke-linecap':'round',opacity:.0},ag);
+const ap=S('path',{d:'M684 566 C 700 450 900 450 916 566',fill:'none'},ag);const AL=ap.getTotalLength();for(let d=8;d<AL;d+=22){const p=ap.getPointAtLength(d);S('circle',{cx:p.x,cy:p.y,r:5,fill:['#fff7b0','#ffd6e7','#c6f6ff'][(d/22|0)%3],class:'bulb',style:`animation-delay:${((d/22|0)%3)*.4}s`},ag)}
+const banner=S('g',{class:'hot',role:'button',tabindex:0,'aria-label':'Welcome sign. Start the guided ride'},ag);
+S('rect',{x:672,y:540,width:256,height:70,rx:20,fill:'#fffdf6',stroke:'#1d1236','stroke-width':5,class:'ring-f'},banner);
+const w1=S('text',{x:800,y:572,'text-anchor':'middle','font-family':'Fredoka','font-weight':700,'font-size':30,fill:'#d81b6a'},banner);w1.textContent='WELCOME!';
+const w2=S('text',{x:800,y:598,'text-anchor':'middle','font-family':'Fredoka','font-weight':600,'font-size':18,fill:'#1d1236'},banner);w2.textContent="Sudheer's Tech Park";
+banner.addEventListener('click',()=>startRide());
+[[700,'#22d3e6'],[900,'#7ed957']].forEach(([x,c])=>{S('line',{x1:x,y1:560,x2:x,y2:500,stroke:'#1d1236','stroke-width':4},ag);S('path',{d:`M${x} 500 l34 10 l-34 10z`,fill:c,stroke:'#1d1236','stroke-width':3,class:'flag'},ag)});
+
+/* ---------- Booths ---------- */
+const bo=$('booths');
+const booth=(x,label1,label2,c,aria,fn)=>{const g=S('g',{class:'hot',role:'button',tabindex:0,'aria-label':aria,transform:`translate(${x} 0)`},bo);
+  S('rect',{x:0,y:660,width:150,height:132,rx:10,fill:'#fffdf6',stroke:'#1d1236','stroke-width':4,class:'ring-f'},g);
+  for(let i=0;i<5;i++)S('path',{d:`M${i*30} 660 l15 -40 l15 40z`,fill:i%2?'#fff':c,stroke:'#1d1236','stroke-width':3,'stroke-linejoin':'round'},g);
+  S('rect',{x:24,y:690,width:102,height:56,rx:10,fill:'#bfe9ff',stroke:'#1d1236','stroke-width':3},g);
+  const t1=S('text',{x:75,y:716,'text-anchor':'middle','font-family':'Fredoka','font-weight':700,'font-size':20,fill:'#1d1236'},g);t1.textContent=label1;
+  const t2=S('text',{x:75,y:738,'text-anchor':'middle','font-family':'Fredoka','font-weight':600,'font-size':14,fill:'#1d1236'},g);t2.textContent=label2;
+  S('rect',{x:-6,y:760,width:162,height:16,rx:6,fill:c,stroke:'#1d1236','stroke-width':3},g);g.addEventListener('click',fn)};
+booth(80,'TICKETS','Get the resume','#ffab2e','Ticket booth. Download Sudheer\'s resume',ticketPop);
+booth(1430,'PRIZES','Say hello!','#7ed957','Prize booth. Contact Sudheer',prizePop);
+
+/* ---------- Party balloons: pop for fun facts ---------- */
+const party=$('party');let alive=0;
+function spawn(){if(reduce.matches||document.hidden||alive>=5)return;alive++;const x=120+Math.random()*1360,c=COL[(Math.random()*6)|0];
+  const g=S('g',{class:'hot',role:'button',tabindex:0,'aria-label':'Party balloon. Pop it for a fun fact'},party);const inner=S('g',{},g);
+  S('path',{d:'M0 0 q-8 30 4 60',fill:'none',stroke:'#1d1236','stroke-width':2},inner);
+  S('ellipse',{cx:0,cy:-28,rx:24,ry:30,fill:c,stroke:'#1d1236','stroke-width':3},inner);S('path',{d:'M-5 1 l5 -6 l5 6z',fill:c,stroke:'#1d1236','stroke-width':2},inner);S('ellipse',{cx:-8,cy:-38,rx:5,ry:9,fill:'#fff',opacity:.6},inner);
+  const dur=11000+Math.random()*5000,a=g.animate([{transform:`translate(${x}px,960px)`},{transform:`translate(${x+(Math.random()-.5)*160}px,-120px)`}],{duration:dur,easing:'linear'});
+  inner.animate([{transform:'rotate(-6deg)'},{transform:'rotate(6deg)'}],{duration:1600,iterations:Infinity,direction:'alternate',easing:'ease-in-out'});
+  const done=()=>{if(g.isConnected){g.remove();alive--}};a.onfinish=done;
+  g.addEventListener('click',()=>{const m=new DOMMatrix(getComputedStyle(g).transform);a.cancel();g.remove();alive--;burst(m.e,m.f-28,c);fact()})}
+setInterval(spawn,2600);setTimeout(spawn,500);setTimeout(spawn,1500);
+
+/* ---------- confetti + fireworks ---------- */
+const fx=$('fx');
+function burst(x,y,base,n=26,spread=150){if(reduce.matches)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,d=spread*(.4+Math.random()*.7),c=i%3?COL[i%6]:base||'#fff';
+  const e=i%4?S('rect',{x:-5,y:-8,width:10,height:16,rx:3,fill:c},fx):S('circle',{r:6,fill:c},fx);
+  e.animate([{transform:`translate(${x}px,${y}px) rotate(0)`,opacity:1},{transform:`translate(${x+Math.cos(a)*d}px,${y+Math.sin(a)*d}px) rotate(${(Math.random()-.5)*720}deg)`,opacity:1,offset:.6},{transform:`translate(${x+Math.cos(a)*d*1.1}px,${y+Math.sin(a)*d+140}px) rotate(${(Math.random()-.5)*900}deg)`,opacity:0}],{duration:1400+Math.random()*600,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>e.remove()}}
+function firework(x,y){if(reduce.matches)return;const c=COL[(Math.random()*6)|0],c2=COL[(Math.random()*6)|0];
+  const trail=S('circle',{r:4,fill:'#fff'},fx);trail.animate([{transform:`translate(${x}px,900px)`},{transform:`translate(${x}px,${y}px)`}],{duration:700,easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish=()=>{trail.remove();
+    for(let i=0;i<30;i++){const a=i/30*Math.PI*2,d=90+Math.random()*40,l=S('line',{x1:0,y1:0,x2:Math.cos(a)*16,y2:Math.sin(a)*16,stroke:i%2?c:c2,'stroke-width':4,'stroke-linecap':'round'},fx);
+      l.animate([{transform:`translate(${x}px,${y}px) scale(.2)`,opacity:1},{transform:`translate(${x+Math.cos(a)*d}px,${y+Math.sin(a)*d+30}px) scale(1)`,opacity:0}],{duration:1300,easing:'cubic-bezier(.1,.8,.3,1)'}).onfinish=()=>l.remove()}}}
+const scene=$('scene');
+const toSvg=e=>{const pt=scene.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(scene.getScreenCTM().inverse())};
+scene.addEventListener('click',e=>{if(e.target.closest('.hot'))return;const p=toSvg(e);if(p.y<600){firework(p.x,p.y)}else burst(p.x,p.y,null,16,90)});
+let fwT=0;
+
+/* ---------- day / night ---------- */
+const nightBtn=$('nightBtn');
+nightBtn.addEventListener('click',()=>{const on=!document.body.classList.contains('night');document.body.classList.toggle('night',on);nightBtn.setAttribute('aria-pressed',on);
+  document.querySelector('meta[name=theme-color]').content=on?'#15123a':'#7cc8ff';
+  say(on?"Ooh, night time! Watch the <b>fireworks</b>, and tap the sky to launch your own.":"Good morning! The sun is up and the rides are running.",[]);if(on){firework(700,220);setTimeout(()=>firework(1050,160),400)}});
+
+/* ---------- keyboard for SVG buttons ---------- */
+scene.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.hot');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();h.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+
+/* ---------- guide ---------- */
+const gBud=$('gBud'),guide=$('guide'),bubTxt=$('bubTxt'),bubActs=$('bubActs');
+const moodT=new WeakMap();function mood(b,m,ms){clearTimeout(moodT.get(b));b.classList.remove('m-hi','m-happy','m-think','m-unsure','m-sleep');void b.offsetWidth;if(m)b.classList.add('m-'+m);if(ms)moodT.set(b,setTimeout(()=>b.classList.remove('m-'+m),ms))}
+function cheer(){mood(gBud,'happy',1400)}
+function say(html,list){guide.classList.remove('min');const bub=$('bubble');bub.style.animation='none';void bub.offsetWidth;bub.style.animation='';bubTxt.innerHTML=html;bubActs.innerHTML='';
+  (list||[]).forEach(([t,fn,pri])=>{const b=H('button',pri?'pri':'',t);b.type='button';b.addEventListener('click',fn);bubActs.append(b)});$('live').textContent=bubTxt.textContent}
+$('bubX').addEventListener('click',()=>guide.classList.add('min'));
+gBud.addEventListener('click',()=>{if(guide.classList.contains('min')){guide.classList.remove('min');return}mood(gBud,'hi',1600);say("Need a hand? Take the <b>guided ride</b>, open the <b>park map</b>, or just tap anything that moves!",[['Guided ride',()=>startRide(),true],['Park map',mapPop]])});
+gBud.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();gBud.click()}});
+
+/* ---------- guided ride ---------- */
+const world=$('world');
+const svgX=x=>x/1600*scene.getBoundingClientRect().width;
+const look=x=>{const w=scene.getBoundingClientRect().width;if(w<=innerWidth+2)return;world.scrollTo({left:Math.max(0,svgX(x)-innerWidth/2),behavior:reduce.matches?'auto':'smooth'})};
+const STEPS=[
+ [800,"Welcome to <b>Sudheer's Tech Park</b>! Sudheer is a senior front-end engineer who builds websites and apps. Let's ride!"],
+ [430,"This is the <b>Ferris Wheel of Tech</b>. Every cabin is a tool Sudheer uses, like <b>React</b> and <b>Angular</b>. Tap a cabin to meet it!"],
+ [1260,"Hold on tight! The <b>Project Coaster</b> carries Sudheer's projects. Tap a car, or the station sign, to learn about one."],
+ [950,"Up in the sky are the <b>Skill Balloons</b>: testing, cloud, and design. Tap one to look inside the basket."],
+ [800,"See the little party balloons floating up? <b>Pop them</b> for fun facts about Sudheer!"],
+ [160,"At the <b>Ticket Booth</b> you can grab Sudheer's resume."],
+ [1500,"And at the <b>Prize Booth</b> you can say hello to Sudheer. Thanks for visiting the park!"]];
+let step=-1;
+function showStep(){const [x,t]=STEPS[step];look(x);mood(gBud,step===0?'hi':'happy',1500);
+  const last=step===STEPS.length-1;say(`<span style="opacity:.7;font-size:.85em">Stop ${step+1} of ${STEPS.length}</span><br>${t}`,[[last?'Finish':'Next',()=>{if(last){step=-1;say('That was fun! Tap anything to keep playing.',[['Ride again',()=>startRide()],['Back to the portfolio',()=>location.href='index.html']]);for(let i=0;i<4;i++)setTimeout(()=>burst(300+Math.random()*1000,200+Math.random()*300,null,30,180),i*250)}else{step++;showStep()}},true],['Stop',()=>{step=-1;say('Okay! Tap anything that moves to explore.',[])}]]);
+}
+function startRide(){step=0;showStep();setTimeout(()=>bubActs.querySelector('button')?.focus({preventScroll:true}),60)}
+$('rideBtn').addEventListener('click',startRide);
+
+/* ---------- animation loop ---------- */
+let last=performance.now();
+function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;
+  if(!reduce.matches&&!document.hidden){
+    wA+=dt*(hoverWheel?4:10);
+    cS=(cS+cV*dt*(hoverTrain?.25:1))%L;
+    if(document.body.classList.contains('night')){fwT-=dt;if(fwT<=0){fwT=1.6+Math.random()*1.4;firework(150+Math.random()*1300,90+Math.random()*260)}}
+  }
+  rot.setAttribute('transform',`rotate(${wA} ${W.cx} ${W.cy})`);
+  cabins.forEach((c,i)=>{const a=(wA+i*45)*Math.PI/180,x=W.cx+Math.cos(a)*W.R,y=W.cy+Math.sin(a)*W.R,sw=reduce.matches?0:Math.sin(t/600+i)*4;c.g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);c.sw.setAttribute('transform',`rotate(${sw.toFixed(2)})`)});
+  let lead=null;cars.forEach((c,i)=>{const d=((cS-i*58)%L+L)%L,p=tp.getPointAtLength(d),q=tp.getPointAtLength((d+4)%L);let ang=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;
+    c.g.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${ang.toFixed(1)})`);if(i===0)lead=[p,q]});
+  if(lead){const dy=lead[1].y-lead[0].y;cV+=((150+dy*55)-cV)*Math.min(1,dt*2);cV=Math.max(70,Math.min(420,cV))}
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+/* ---------- fit: whole park on landscape screens, swipe on portrait ---------- */
+const zbs=[...document.querySelectorAll('.zrow button')],ZX=zbs.map(b=>+b.dataset.x);
+const snaps=ZX.map(()=>{const d=document.createElement('div');d.className='snap';world.appendChild(d);return d});
+const fit=()=>{scene.setAttribute('preserveAspectRatio','xMidYMax meet');
+  const port=innerWidth/innerHeight<1.25;document.body.classList.toggle('port',port);if(!port)return;
+  const hh=Math.round(document.querySelector('.top').getBoundingClientRect().bottom)+4,st=document.body.style;
+  const H=Math.round(Math.max(innerWidth/1100*900,Math.min(innerWidth/700*900,innerHeight-hh-240)));
+  st.setProperty('--sh',H+'px');st.setProperty('--hh',hh+'px');
+  st.setProperty('--gt',Math.round($('zones').getBoundingClientRect().bottom+8)+'px');
+  snaps.forEach((d,i)=>d.style.left=Math.round(ZX[i]/1600*H*16/9)+'px')};
+fit();addEventListener('resize',fit);
+const zoneNow=()=>{if(!document.body.classList.contains('port'))return;const c=(world.scrollLeft+innerWidth/2)/scene.getBoundingClientRect().width*1600;let k=0;ZX.forEach((x,i)=>{if(Math.abs(x-c)<Math.abs(ZX[k]-c))k=i});zbs.forEach((b,i)=>b.setAttribute('aria-current',i===k?'true':'false'))};
+zbs.forEach(b=>b.addEventListener('click',()=>{look(+b.dataset.x)}));
+world.addEventListener('scroll',()=>requestAnimationFrame(zoneNow),{passive:true});
+/* ---------- start ---------- */
+const w=scene.getBoundingClientRect().width;if(w>innerWidth+2){world.scrollLeft=Math.max(0,svgX(800)-innerWidth/2);world.addEventListener('scroll',()=>$('swipe').remove(),{once:true})}else $('swipe').remove();zoneNow();
+setTimeout(()=>{mood(gBud,'hi',1800);say("Hi! I'm your park guide. Welcome to <b>Sudheer's Tech Park</b>! Tap anything that moves, or take the guided ride.",[['Guided ride',()=>startRide(),true],['Park map',mapPop]])},500);
+}
+</script>
+<script data-goatcounter="https://sudheer179.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
