@@ -604,6 +604,9 @@ addEventListener('scroll',()=>{if(!trackRaf)trackRaf=requestAnimationFrame(track
   askBtn.addEventListener('click',hide);document.getElementById('tourBtn').addEventListener('click',hide);
   let seen=false;try{seen=sessionStorage.getItem('sp-hello')==='1'}catch(e){}
   if(!seen&&!matchMedia('print').matches)setTimeout(show,1600)}}
+
+/* little shine once the name has finished writing itself */
+{const h=document.getElementById('hero-name');if(h&&document.documentElement.classList.contains('write'))setTimeout(()=>h.classList.add('wdone'),2250)}
 /* copy buttons */
 const status=document.getElementById('copyStatus');
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
