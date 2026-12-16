@@ -63,7 +63,7 @@ document.querySelectorAll('.shot img').forEach(img=>{
 /* UX playground */
 const play=document.getElementById('play'),tabs=[...play.querySelectorAll('[role=tab]')],panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
 const uxPhone=matchMedia('(max-width:600px)');
-{const SHORT={'t-ai':'AI','t-fig':'Figma','t-a11y':'Access','t-mob':'Mobile'};
+{const SHORT={'t-ai':'AI build','t-fig':'Figma','t-a11y':'Accessible','t-mob':'Mobile first'};
  tabs.forEach(t=>{const sp=document.createElement('span');sp.className='short';sp.setAttribute('aria-hidden','true');sp.textContent=SHORT[t.id]||t.querySelector('b').textContent;t.append(sp)})}
 /* keep the UX panels one steady height so the page below never shifts while tabs auto-play */
 function evenPanels(){const ps=[...play.querySelectorAll('.panel')];ps.forEach(p=>p.style.minHeight='');let m=0;
@@ -113,7 +113,7 @@ function select(i,focus){
   if(focus)tabs[i].focus();
   const id=panels[i].id;if(id==='p-ai')runAI(runId);else if(id==='p-a11y')runA11y(runId);
 }
-const stopAuto=()=>{auto=false;pp.setAttribute('aria-pressed','true');pp.querySelector('span').textContent='Play autoplay';pp.querySelector('svg').innerHTML='<path d="M7 4.5v15l12-7.5z"/>';tabs.forEach(t=>t.querySelector('.bar').style.animation='none')};
+const stopAuto=()=>{auto=false;pp.querySelector('.pp-l').textContent='Play';pp.querySelector('svg').innerHTML='<path d="M7 4.5v15l12-7.5z"/>';tabs.forEach(t=>t.querySelector('.bar').style.animation='none')};
 tabs.forEach((t,i)=>{
   t.addEventListener('click',()=>{if(auto)stopAuto();select(i);
     if(uxPhone.matches){/* tabs are pinned on phones: only nudge the page if the demo's top is hidden under them */
@@ -125,8 +125,10 @@ tabs.forEach((t,i)=>{
     else if(e.key==='Home'||e.key==='End'){e.preventDefault();if(auto)stopAuto();select(e.key==='Home'?0:tabs.length-1,true)}});
   t.querySelector('.bar').addEventListener('animationend',()=>{if(auto&&!hold)select((i+1)%tabs.length)});
 });
-pp.addEventListener('click',()=>{if(auto)stopAuto();else{auto=true;pp.setAttribute('aria-pressed','false');pp.querySelector('span').textContent='Pause autoplay';pp.querySelector('svg').innerHTML='<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';select(cur)}});
+pp.addEventListener('click',()=>{if(auto)stopAuto();else{auto=true;pp.querySelector('.pp-l').textContent='Pause';pp.querySelector('svg').innerHTML='<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';select(cur)}});
 if(reduce.matches){pp.hidden=true;stopAuto()}
+/* phones: no autoplay; the pinned tabs are switched by tap */
+{const ph=()=>{if(uxPhone.matches&&auto)stopAuto()};ph();uxPhone.addEventListener?.('change',ph)}
 play.addEventListener('pointerenter',()=>{hold=true;play.classList.add('paused')});
 play.addEventListener('pointerleave',()=>{hold=false;play.classList.remove('paused')});
 play.addEventListener('focusin',()=>{hold=true;play.classList.add('paused')});
