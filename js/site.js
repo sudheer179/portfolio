@@ -640,6 +640,19 @@ addEventListener('scroll',()=>{if(!trackRaf)trackRaf=requestAnimationFrame(track
 /* pause decorative motion while it is off screen */
 {const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('offscreen',!e.isIntersecting)),{rootMargin:'120px 0px'});
  document.querySelectorAll('#top,.marquee,section.band,footer').forEach(el=>io.observe(el))}
+
+/* phones: About practice cards collapse to tappable headings (Product areas stays open) */
+{const mq=matchMedia('(max-width:600px)');const cards=[...document.querySelectorAll('.practice .pr')];
+ cards.forEach((li,k)=>{const h=li.querySelector('h3'),p=li.querySelector('p');p.id=p.id||'pr-p'+k;
+   const b=document.createElement('button');b.type='button';b.className='pr-tog';b.setAttribute('aria-controls',p.id);
+   b.innerHTML='<span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+   b.firstChild.textContent=h.textContent;li.dataset.title=h.textContent;
+   b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);p.hidden=!o;li.classList.toggle('open',o)});
+   li._tog=b});
+ const apply=()=>cards.forEach((li,k)=>{const h=li.querySelector('h3'),p=li.querySelector('p'),b=li._tog;
+   if(mq.matches){if(!h.contains(b)){h.textContent='';h.append(b)}const o=k===0;b.setAttribute('aria-expanded',o);p.hidden=!o;li.classList.toggle('open',o)}
+   else{if(h.contains(b)){h.textContent=li.dataset.title}p.hidden=false;li.classList.remove('open')}});
+ apply();mq.addEventListener?.('change',apply)}
 /* copy buttons */
 const status=document.getElementById('copyStatus');
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
