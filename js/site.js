@@ -145,6 +145,10 @@ const SK={'React.js':'sj ss psj pss','Next.js':'sj psj','Angular (7–18)':'ss l
  'Jest':'sj','React Testing Library':'sj','Cypress':'ss lc bx pss plc pbx','Playwright':'sj','Karma':'lc pg plc','Jasmine':'lc pg plc','Webpack':'bx pbx','Storybook':'sj psj','Chromatic':'sj psj','Lighthouse':'sj lc',
  'Node.js/Express':'sj ss lc bx ih plc pih','Java/Spring Boot':'sj ss ih','AWS':'sj ih pih','Azure':'sj','GCP':'sj','Docker':'sj','Kubernetes':'sj','Kafka':'ss pssa',
  'MySQL':'bx','PostgreSQL':'sj','Cloud SQL':'sj','MongoDB':'pg','Adobe AEM/HTL':'sj psj','CI/CD':'sj','Git/GitHub':'sj','GitHub Copilot':'sj','Claude AI':'sj'};
+/* About "how I work" topics: the roles and projects that back each one up (from the resume) */
+const TOPIC={'Design systems':'sj ss lc psj pss plc','Accessibility practice':'sj psj','Performance':'sj ss lc bx ih psj pss plc pbx pih',
+ 'API collaboration':'sj ss lc ih psj pss plc pih','Cloud deployments':'sj ih psj pih','AI-assisted delivery':'sj psj'};
+Object.assign(SK,TOPIC);
 const fbar=document.getElementById('fbar'),fbText=document.getElementById('fbText'),fbLive=document.getElementById('fbLive');
 const cards=[...document.querySelectorAll('.job[data-id],.proj[data-id]')];
 let activeSkill=null;
@@ -165,7 +169,7 @@ function applyFilter(t){
   document.body.classList.toggle('filtering',jobs+projs>0);
   const msg=jobs+projs?`${jobs} role${jobs===1?'':'s'}${projs?` and ${projs} project${projs===1?'':'s'}`:''}`:'';
   fbText.innerHTML='';const b=document.createElement('b');b.textContent=t;
-  if(msg){fbText.append('Where I used ',b,': '+msg)}else{fbText.append(b,' is in my toolkit, but not tied to one role on this page.')}
+  if(msg&&TOPIC[t]){fbText.append('Evidence for ',b,': '+msg)}else if(msg){fbText.append('Where I used ',b,': '+msg)}else{fbText.append(b,' is in my toolkit, but not tied to one role on this page.')}
   document.getElementById('fbExp').hidden=!jobs;document.getElementById('fbProj').hidden=!projs;
   fbar.hidden=false;fbLive.textContent=fbText.textContent;
 }
@@ -641,18 +645,12 @@ addEventListener('scroll',()=>{if(!trackRaf)trackRaf=requestAnimationFrame(track
 {const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('offscreen',!e.isIntersecting)),{rootMargin:'120px 0px'});
  document.querySelectorAll('#top,.marquee,section.band,footer').forEach(el=>io.observe(el))}
 
-/* phones: About practice cards collapse to tappable headings (Product areas stays open) */
-{const mq=matchMedia('(max-width:600px)');const cards=[...document.querySelectorAll('.practice .pr')];
- cards.forEach((li,k)=>{const h=li.querySelector('h3'),p=li.querySelector('p');p.id=p.id||'pr-p'+k;
-   const b=document.createElement('button');b.type='button';b.className='pr-tog';b.setAttribute('aria-controls',p.id);
-   b.innerHTML='<span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-   b.firstChild.textContent=h.textContent;li.dataset.title=h.textContent;
-   b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);p.hidden=!o;li.classList.toggle('open',o)});
-   li._tog=b});
- const apply=()=>cards.forEach((li,k)=>{const h=li.querySelector('h3'),p=li.querySelector('p'),b=li._tog;
-   if(mq.matches){if(!h.contains(b)){h.textContent='';h.append(b)}const o=k===0;b.setAttribute('aria-expanded',o);p.hidden=!o;li.classList.toggle('open',o)}
-   else{if(h.contains(b)){h.textContent=li.dataset.title}p.hidden=false;li.classList.remove('open')}});
- apply();mq.addEventListener?.('change',apply)}
+
+/* About cards: "See the evidence" highlights the roles and projects behind each topic */
+document.querySelectorAll('.practice .pr[data-topic]').forEach(li=>{const t=li.dataset.topic;const b=document.createElement('button');b.type='button';b.className='pr-go';
+  b.innerHTML='See the evidence<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  b.setAttribute('aria-label','See the roles and projects behind '+t);
+  b.addEventListener('click',()=>{if(typeof applyFilter!=='function')return;applyFilter(t);const fe=document.getElementById('fbExp');if(fe&&!fe.hidden)fe.click()});li.append(b)});
 /* copy buttons */
 const status=document.getElementById('copyStatus');
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
