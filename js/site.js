@@ -385,7 +385,7 @@ function setPlay(on,announce){document.documentElement.classList.toggle('play',o
   if(announce)toast(on?'Playful mode on: click the SP sphere, or type a certain name…':'Playful mode off');if(on)buds.forEach(b=>mood(b,'happy',1400))}
 setPlay(document.documentElement.classList.contains('play'),false);
 playBtn.addEventListener('click',()=>setPlay(!document.documentElement.classList.contains('play'),true));
-items.push({g:'Actions',l:'Visit the Tech Park (Welcome)',s:'A playful tour for all ages',c:'var(--lime)',ic:'◎',run:()=>location.href='park.html'});
+items.push({g:'Actions',l:'Visit the Tech Park',s:'A playful tour for all ages',c:'var(--lime)',ic:'◎',run:()=>location.href='park.html'});
 items.push({g:'Actions',l:'Toggle Playful mode',s:'Confetti, sparkle trail, hidden surprise',c:'var(--orange)',ic:'✦',run:()=>playBtn.click()});
 /* sphere burst: full-screen confetti cannon from the sphere, with a wobble */
 {const hit=document.getElementById('core'),ball=document.getElementById('coreBall');
@@ -441,12 +441,12 @@ if(fine.matches&&!reduce.matches){const trail=document.getElementById('trail');c
  tBar.addEventListener('animationend',()=>{if(on&&i<STOPS.length-1){i++;show()}});
  function start(){if(on)return;back=document.activeElement;closeChat();setMenu(false);i=0;on=true;tBud.className='bud';tour.hidden=false;
    tour.style.left=(innerWidth-tour.offsetWidth)/2+'px';tour.style.top=(innerHeight/2)+'px';show();setTimeout(()=>tNext.focus({preventScroll:true}),80)}
- function stop(){on=false;clearTimeout(timer);tour.hidden=true;spot&&spot.remove();spot=null;tBar.classList.remove('run');(back&&document.contains(back)?back:document.getElementById('tourBtn')).focus({preventScroll:true})}
+ function stop(){on=false;clearTimeout(timer);tour.hidden=true;spot&&spot.remove();spot=null;tBar.classList.remove('run');(back&&document.contains(back)?back:askBtn).focus({preventScroll:true})}
  tNext.addEventListener('click',()=>{if(i<STOPS.length-1){i++;show()}else{stop();openChat()}});
  tSkip.addEventListener('click',stop);
  tour.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();stop()}else if(e.key==='ArrowRight'&&i<STOPS.length-1){i++;show()}else if(e.key==='ArrowLeft'&&i>0){i--;show()}});
  addEventListener('resize',()=>{if(on)place()});
- document.getElementById('tourBtn').addEventListener('click',start);
+ document.getElementById('tourBtn')?.addEventListener('click',start);
  window.startTour=start;
  items.push({g:'Actions',l:'Take the 30-second tour',s:'',c:'var(--pink)',ic:'▶',run:start});
 }
@@ -614,7 +614,7 @@ addEventListener('scroll',()=>{if(!trackRaf)trackRaf=requestAnimationFrame(track
   document.getElementById('ohGo').addEventListener('click',()=>{hide('tour');window.startTour()});
   document.getElementById('ohNo').addEventListener('click',()=>hide('dismissed'));document.getElementById('ohX').addEventListener('click',()=>hide('dismissed'));
   oh.addEventListener('keydown',e=>{if(e.key==='Escape'){hide('dismissed');askBtn.focus()}});
-  askBtn.addEventListener('click',()=>hide('chat'));document.getElementById('tourBtn').addEventListener('click',()=>hide('tour'));
+  askBtn.addEventListener('click',()=>hide('chat'));document.getElementById('tourBtn')?.addEventListener('click',()=>hide('tour'));
   if(!done()&&!matchMedia('print').matches&&location.hash.length<2){
     /* try a moment after load (desktop: lands beside the hero); if that would cover the hero, wait until the visitor scrolls past it */
     setTimeout(()=>{if(innerWidth>600&&tryShow())return;const hero=document.getElementById('top');let past=false,t=0;
@@ -634,6 +634,10 @@ addEventListener('scroll',()=>{if(!trackRaf)trackRaf=requestAnimationFrame(track
  const LIVE=['fbar','csd','chat','ckl','greet','tour'].map(id=>document.getElementById(id)).filter(Boolean);
  const mo=new MutationObserver(ms=>{const seen=new Set();ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.parentElement)seen.add(n.parentElement)}));seen.forEach(gap)});
  LIVE.forEach(el=>mo.observe(el,{childList:true,subtree:true}))}
+
+/* pause decorative motion while it is off screen */
+{const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('offscreen',!e.isIntersecting)),{rootMargin:'120px 0px'});
+ document.querySelectorAll('#top,.marquee,section.band,footer').forEach(el=>io.observe(el))}
 /* copy buttons */
 const status=document.getElementById('copyStatus');
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
