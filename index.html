@@ -229,7 +229,7 @@ html.play .play-btn svg{transform:rotate(72deg) scale(1.1)}
 :root:not([data-theme="light"]) .sk .ci.mono{filter:invert(1) hue-rotate(180deg)}
 .track li:nth-child(3n+2)::after{color:var(--cyan)}.track li:nth-child(3n)::after{color:var(--orange)}
 @keyframes slide{to{transform:translateX(-50%)}}
-.band{position:relative;padding-block:clamp(64px,9vw,120px)}
+.band{position:relative;padding-block:clamp(44px,5.5vw,76px)}
 .band.alt{background:var(--bg2)}
 .head{max-width:760px;margin-bottom:clamp(32px,5vw,52px)}
 .kick{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:.95rem;color:var(--accent)}
@@ -915,13 +915,19 @@ footer .egg{color:var(--muted);font-weight:600}
 .pr p{margin:0;color:var(--muted);font-size:.98rem;line-height:1.6}
 .pr.wide{grid-column:1/-1}
 @media print{.practice{display:block}.pr{border:0;padding:0 0 8pt;break-inside:avoid}.pr::before{display:none}}
-.pr-tog{all:unset;box-sizing:border-box;display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;font:inherit;color:inherit}
-.pr-tog svg{width:20px;height:20px;flex:none;color:var(--c);transition:transform .25s}
-.pr-tog[aria-expanded="true"] svg{transform:rotate(180deg)}
-.pr-tog:focus-visible{outline:3px solid var(--cyan);outline-offset:4px;border-radius:8px}
-@media (max-width:600px){.practice{gap:10px}.pr{padding:10px 18px}.pr h3{margin:0}.pr.open p{margin:2px 0 12px}}
+@media (max-width:600px){.about-lead{font-size:1rem;line-height:1.55;margin-bottom:20px}.practice{gap:8px}.pr{padding:13px 16px 14px;border-radius:16px}.pr h3{margin:0 0 3px;font-size:.98rem}.pr p{font-size:.9rem;line-height:1.48}}
+
+/* About cards open the skill filter for their evidence */
+.pr{display:flex;flex-direction:column}
+.pr p{flex:1}
+.pr-go{all:unset;box-sizing:border-box;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:40px;padding:0 2px;font:700 .88rem var(--f-b);color:var(--ink);cursor:pointer;border-bottom:2px solid var(--c)}
+.pr-go svg{width:16px;height:16px;transition:transform .2s}
+@media (hover:hover){.pr-go:hover svg{transform:translateX(3px)}}
+.pr-go:focus-visible{outline:3px solid var(--cyan);outline-offset:4px;border-radius:4px}
+@media (max-width:600px){.pr-go{margin-top:8px;min-height:36px;font-size:.84rem}}
+@media print{.pr-go{display:none}}
 </style>
-<script src="js/site.js?v=2026121508" defer></script>
+<script src="js/site.js?v=2026121510" defer></script>
 <script>
 /* Haptic tap: a short vibration on touch devices when a button or link is tapped.
    Android: navigator.vibrate. iPhone (iOS 18+): a hidden switch toggle, which makes Safari play its system tick. */
@@ -1062,20 +1068,18 @@ footer .egg{color:var(--muted);font-weight:600}
     <div class="head reveal"><span class="kick">About me</span><h2 id="about-h">How I work</h2></div>
     <p class="about-lead reveal">For the past decade I have built customer-facing and internal products in healthcare, retail, and insurance. My strongest work sits where product design, accessibility, and front-end architecture meet: reusable components, predictable state, measurable performance, and interfaces that remain usable under real-world constraints.</p>
     <ul class="practice">
-      <li class="pr wide reveal" style="--c:var(--pink)"><h3>Product areas</h3>
-        <p>Healthcare at St. Jude, LabCorp, Intermountain and Baxter; retail at Shake Shack; insurance at Progressive. Donor-facing giving pages, in-store ordering, clinician tools, mobile apps and internal admin screens.</p></li>
-      <li class="pr reveal" style="--c:var(--violet)"><h3>Design systems</h3>
-        <p>Own the reusable React component library behind every St. Jude giving page, built from the design team's Figma files. Introduced Storybook and Chromatic so each component is reviewed in isolation, and mapped the Figma design tokens to a shared Tailwind config.</p></li>
-      <li class="pr reveal" style="--c:var(--cyan)"><h3>Accessibility practice</h3>
-        <p>Took the St. Jude app to WCAG 2.1 AA, with Jest and React Testing Library covering the checks. Mobile-first by default: breakpoints and touch targets designed for phone donors first, then scaled up.</p></li>
-      <li class="pr reveal" style="--c:var(--orange)"><h3>Performance</h3>
-        <p>Lighthouse CI tracks Core Web Vitals in the St. Jude pipeline, with LCP and CLS fixed through image optimization, code splitting and lazy loading. Earlier: lazy loading and AOT to cut LabCorp's initial load, and virtual scroll so Baxter's tree of thousands of device nodes still scrolled smoothly.</p></li>
-      <li class="pr reveal" style="--c:var(--lime)"><h3>API collaboration</h3>
-        <p>Node.js/Express backend-for-frontend and gateway layers that turned several calls per screen into one at St. Jude, Shake Shack and LabCorp; a REST-to-GraphQL move with Apollo Client at Shake Shack; and Spring Boot endpoints when the front end needs them, so features don't wait on a backend ticket.</p></li>
-      <li class="pr reveal" style="--c:var(--pink)"><h3>Cloud deployments</h3>
-        <p>The St. Jude UI and its Spring Boot services ship through GitHub Actions and Azure DevOps pipelines that build, test and containerize each change with Docker, then release to AWS, Azure and GCP (Kubernetes on GKE) with staged dev, QA and prod promotions and quick rollbacks. At Intermountain: serverless Node.js APIs on AWS Lambda and API Gateway.</p></li>
-      <li class="pr reveal" style="--c:var(--violet)"><h3>AI-assisted delivery</h3>
-        <p>Brought Claude AI and GitHub Copilot into the St. Jude team's workflow for scaffolding, refactors and unit tests. It took roughly a third off the routine work, leaving more time for usability and the details of the giving experience.</p></li>
+      <li class="pr reveal" style="--c:var(--violet)" data-topic="Design systems"><h3>Design systems</h3>
+        <p>Own St. Jude's React component library, built from Figma and reviewed in Storybook and Chromatic, after building reusable component libraries at Shake Shack and LabCorp.</p></li>
+      <li class="pr reveal" style="--c:var(--cyan)" data-topic="Accessibility practice"><h3>Accessibility practice</h3>
+        <p>Took the St. Jude app to WCAG 2.1 AA, with Jest and React Testing Library checks and mobile-first touch targets.</p></li>
+      <li class="pr reveal" style="--c:var(--orange)" data-topic="Performance"><h3>Performance</h3>
+        <p>Lighthouse CI on Core Web Vitals at St. Jude, faster first loads at LabCorp and Shake Shack, and smooth scrolling through thousands of device records at Baxter.</p></li>
+      <li class="pr reveal" style="--c:var(--lime)" data-topic="API collaboration"><h3>API collaboration</h3>
+        <p>Node.js layers that cut LabCorp's four or five calls per screen to one, a REST-to-GraphQL move at Shake Shack, and Spring Boot endpoints when needed.</p></li>
+      <li class="pr reveal" style="--c:var(--pink)" data-topic="Cloud deployments"><h3>Cloud deployments</h3>
+        <p>Ship St. Jude's UI and Spring Boot services through GitHub Actions and Azure DevOps to AWS, Azure and GCP (Kubernetes on GKE), and built serverless Node.js APIs on AWS Lambda at Intermountain.</p></li>
+      <li class="pr reveal" style="--c:var(--violet)" data-topic="AI-assisted delivery"><h3>AI-assisted delivery</h3>
+        <p>Brought Claude AI and GitHub Copilot into the St. Jude workflow for scaffolding, refactors and tests, cutting about a third of routine work.</p></li>
     </ul>
   </div>
 </section>
