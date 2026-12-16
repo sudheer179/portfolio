@@ -186,7 +186,7 @@ document.querySelectorAll('.job[data-id]').forEach(j=>items.push({g:'Experience'
 document.querySelectorAll('.sk').forEach(b=>items.push({g:'Skills',l:b.textContent,s:'Show where I used it',c:'var(--orange)',ic:'✦',im:ICON[b.textContent],run:()=>{applyFilter(b.textContent);const el=firstHit('.job');(document.body.classList.contains('filtering')?el:document.getElementById('skills')).scrollIntoView({block:'center'})}}));
 items.push({g:'Actions',l:'Switch light / dark theme',s:'',c:'var(--cyan)',ic:'◐',run:()=>themeBtn.click()});
 items.push({g:'Actions',l:'Copy email address',s:'sudheerrao179@gmail.com',c:'var(--pink)',ic:'@',run:()=>document.querySelector('[data-copy]').click()});
-items.push({g:'Actions',l:'Open LinkedIn',s:'linkedin.com/in/sudeer-p-200569186',c:'var(--cyan)',ic:'in',run:()=>document.querySelector('a[href*="linkedin.com"]').click()});
+items.push({g:'Actions',l:'Open LinkedIn',s:'linkedin.com/in/sudheer-pulluri-200569186',c:'var(--cyan)',ic:'in',run:()=>document.querySelector('a[href*="linkedin.com"]').click()});
 items.push({g:'Actions',l:'Download resume (PDF)',s:'',c:'var(--lime)',ic:'↓',run:()=>document.querySelector('a[download]').click()});
 let shown=[],ai=0,lastFocus=null;
 function render(){
@@ -231,7 +231,7 @@ function showChip(l){const b=[...document.querySelectorAll('.sk')].find(x=>(x.da
 const askBtn=document.getElementById('askBtn'),chat=document.getElementById('chat'),log=document.getElementById('chatLog'),chatIn=document.getElementById('chatIn'),sugg=document.getElementById('chatSugg');
 const buds=[...document.querySelectorAll('.bud')],chatBud=document.getElementById('chatBud');
 new MutationObserver(()=>document.body.classList.toggle('fb-on',!fbar.hidden)).observe(fbar,{attributes:true,attributeFilter:['hidden']});
-const EMAIL='sudheerrao179@gmail.com',LI='https://www.linkedin.com/in/sudeer-p-200569186';
+const EMAIL='sudheerrao179@gmail.com',LI='https://www.linkedin.com/in/sudheer-pulluri-200569186/';
 const norm=t=>t.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9+#.'/ -]/g,' ').replace(/\s+/g,' ').trim();
 const JOBS=[...document.querySelectorAll('.job[data-id]')].map(j=>({id:j.dataset.id,co:j.querySelector('.co').textContent,title:j.querySelector('h3').firstChild.textContent.trim(),
   when:j.querySelector('.when').textContent,loc:j.querySelector('.loc').textContent,hl:[...j.querySelectorAll('.box > ul li')].map(li=>li.textContent.trim())}));
@@ -260,7 +260,7 @@ function answer(raw){
   if(has(q,['location','located','live','lives','city','relocate','relocation','remote','onsite','hybrid','visa','salary','rate','pay','compensation','citizen']))
     return {t:["That isn't covered on this site, so it's best to ask Sudheer directly at "+EMAIL+"."],acts:[['Copy email',()=>document.querySelector('[data-copy]').click()]]};
   if(has(q,['contact','email','reach','hire','hiring','linkedin','get in touch','message him','connect','available','availability','open to']))
-    return {t:["Sudheer is open to conversations about front-end engineering roles and projects. Email is the quickest way to reach him.","Email: "+EMAIL,"LinkedIn: linkedin.com/in/sudeer-p-200569186"],acts:[['Copy email',()=>document.querySelector('[data-copy]').click()],['Open LinkedIn',()=>document.querySelector('a[href*="linkedin.com"]').click()],['Contact section',goTo('#contact')]]};
+    return {t:["Sudheer is open to conversations about front-end engineering roles and projects. Email is the quickest way to reach him.","Email: "+EMAIL,"LinkedIn: linkedin.com/in/sudheer-pulluri-200569186"],acts:[['Copy email',()=>document.querySelector('[data-copy]').click()],['Open LinkedIn',()=>document.querySelector('a[href*="linkedin.com"]').click()],['Contact section',goTo('#contact')]]};
   if(has(q,['resume','cv','pdf','download']))return {t:["You can download his resume as a PDF."],acts:[['Download resume',()=>document.querySelector('a[download]').click()]]};
   if(has(q,['education','degree','degrees','university','college','masters','master','bachelor','bachelors','study','studied','graduate','graduated','school','texas a&m','jntu']))
     return {t:["Education:"],list:["M.S., Computer Science, Texas A&M University–Commerce (2018)","B.S., Computer Science & Engineering, Jawaharlal Nehru Technological University (JNTU), Hyderabad (2016)"],acts:[['Education section',goTo('#education')]]};
@@ -593,26 +593,47 @@ addEventListener('scroll',()=>{if(!trackRaf)trackRaf=requestAnimationFrame(track
  if(gr){const [pre,last]=back?['Welcome','back']:from?['Thanks for coming over from','<span class="src">'+from+'</span>']:['Thanks for stopping','by'];
    gr.innerHTML=G[0]+' '+pre+' <span class="nw">'+last+'<span class="gem" aria-hidden="true">'+G[1]+'</span></span>';gr.hidden=false}
  const oh=document.getElementById('ohello');
- if(oh){let shown=false,auto=0;
+ if(oh){let shown=false,auto=0,shownAt=0;
+  const LS='sp-hello';const done=()=>{try{return !!localStorage.getItem(LS)}catch(e){return false}};const mark=v=>{try{localStorage.setItem(LS,v)}catch(e){}};
   const place=()=>{const r=askBtn.getBoundingClientRect();oh.style.setProperty('--ohb',Math.round(innerHeight-r.top+14)+'px');
     if(oh.hidden)return;const o=oh.getBoundingClientRect(),b=launchBud.getBoundingClientRect();oh.style.setProperty('--tx',Math.round(Math.min(o.width-40,Math.max(18,o.right-(b.left+b.width/2)-8)))+'px')};
-  const hide=()=>{if(oh.hidden||oh.classList.contains('out'))return;clearTimeout(auto);oh.classList.add('out');
+  /* never cover the hero buttons, stats, header or contact links */
+  const KEEP='.bar,#jump,.hero .cta,.hero .tour-btn,.hero .stats,.hero .park-banner,#contact .links,#contact .contact a';
+  const covers=()=>{const o=oh.getBoundingClientRect();return [...document.querySelectorAll(KEEP)].some(e=>{const r=e.getBoundingClientRect();
+    return r.width&&r.height&&r.bottom>0&&r.top<innerHeight&&!(r.right<o.left||r.left>o.right||r.bottom<o.top||r.top>o.bottom)})};
+  const hide=(why)=>{if(oh.hidden||oh.classList.contains('out'))return;clearTimeout(auto);oh.classList.add('out');if(why)mark(why);
     setTimeout(()=>{oh.hidden=true;oh.classList.remove('out')},reduce.matches?0:300);removeEventListener('scroll',onScroll);removeEventListener('resize',place)};
-  const onScroll=()=>{if(scrollY>innerHeight*.9)hide()};
-  const show=()=>{if(shown||!chat.hidden||!document.getElementById('tour').hidden||scrollY>innerHeight*.6||location.hash.length>1)return;
-    shown=true;try{sessionStorage.setItem('sp-hello','1')}catch(e){}
-    oh.hidden=false;place();mood(launchBud,'hi',2200);addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',place);
-    const arm=()=>{clearTimeout(auto);auto=setTimeout(hide,15000)};arm();
-    oh.addEventListener('pointerenter',()=>clearTimeout(auto));oh.addEventListener('pointerleave',arm);oh.addEventListener('focusin',()=>clearTimeout(auto))};
-  document.getElementById('ohGo').addEventListener('click',()=>{hide();window.startTour()});
-  document.getElementById('ohNo').addEventListener('click',hide);document.getElementById('ohX').addEventListener('click',hide);
-  oh.addEventListener('keydown',e=>{if(e.key==='Escape'){hide();askBtn.focus()}});
-  askBtn.addEventListener('click',hide);document.getElementById('tourBtn').addEventListener('click',hide);
-  let seen=false;try{seen=sessionStorage.getItem('sp-hello')==='1'}catch(e){}
-  if(!seen&&!matchMedia('print').matches)setTimeout(show,1600)}}
-
+  const onScroll=()=>{if(Math.abs(scrollY-shownAt)>innerHeight*.9||covers())hide('seen')};
+  const tryShow=()=>{if(shown||done()||!chat.hidden||!document.getElementById('tour').hidden)return false;
+    oh.style.visibility='hidden';oh.hidden=false;place();
+    if(covers()){oh.hidden=true;oh.style.visibility='';return false}
+    oh.style.visibility='';shown=true;shownAt=scrollY;mark('seen');mood(launchBud,'hi',2200);
+    addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',place);
+    const arm=()=>{clearTimeout(auto);auto=setTimeout(()=>hide('seen'),15000)};arm();
+    oh.addEventListener('pointerenter',()=>clearTimeout(auto));oh.addEventListener('pointerleave',arm);oh.addEventListener('focusin',()=>clearTimeout(auto));return true};
+  document.getElementById('ohGo').addEventListener('click',()=>{hide('tour');window.startTour()});
+  document.getElementById('ohNo').addEventListener('click',()=>hide('dismissed'));document.getElementById('ohX').addEventListener('click',()=>hide('dismissed'));
+  oh.addEventListener('keydown',e=>{if(e.key==='Escape'){hide('dismissed');askBtn.focus()}});
+  askBtn.addEventListener('click',()=>hide('chat'));document.getElementById('tourBtn').addEventListener('click',()=>hide('tour'));
+  if(!done()&&!matchMedia('print').matches&&location.hash.length<2){
+    /* try a moment after load (desktop: lands beside the hero); if that would cover the hero, wait until the visitor scrolls past it */
+    setTimeout(()=>{if(innerWidth>600&&tryShow())return;const hero=document.getElementById('top');let past=false,t=0;
+      const io=new IntersectionObserver(es=>{past=!es[0].isIntersecting});io.observe(hero);
+      const settle=()=>{clearTimeout(t);t=setTimeout(()=>{if(past&&tryShow()){io.disconnect();removeEventListener('scroll',settle)}else if(shown||done()){io.disconnect();removeEventListener('scroll',settle)}},500)};
+      addEventListener('scroll',settle,{passive:true})},1600)}}}
 /* little shine once the name has finished writing itself */
 {const h=document.getElementById('hero-name');if(h&&document.documentElement.classList.contains('write'))setTimeout(()=>h.classList.add('wdone'),2250)}
+
+/* keep words apart for screen readers and copy/paste: add a real space between neighbouring items laid out as separate blocks */
+{const INL=/^inline(?!-(flex|grid))/;
+ const gap=root=>{if(!root||root.nodeType!==1||root.closest('svg,script,style'))return;
+   root.querySelectorAll('*').forEach(a=>{const b=a.nextSibling;if(!b||b.nodeType!==1||a.closest('svg'))return;
+     if(!a.textContent.trim()||!b.textContent.trim())return;const pd=getComputedStyle(a.parentElement).display;
+     if(/flex|grid/.test(pd)||!INL.test(getComputedStyle(a).display)||!INL.test(getComputedStyle(b).display))a.after(document.createTextNode(' '))})};
+ const run=()=>gap(document.body);(window.requestIdleCallback||setTimeout)(run);
+ const LIVE=['fbar','csd','chat','ckl','greet','tour'].map(id=>document.getElementById(id)).filter(Boolean);
+ const mo=new MutationObserver(ms=>{const seen=new Set();ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.parentElement)seen.add(n.parentElement)}));seen.forEach(gap)});
+ LIVE.forEach(el=>mo.observe(el,{childList:true,subtree:true}))}
 /* copy buttons */
 const status=document.getElementById('copyStatus');
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{

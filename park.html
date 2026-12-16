@@ -9,7 +9,7 @@
 <meta property="og:title" content="Welcome to Sudheer's Tech Park">
 <meta property="og:description" content="Ride the Ferris wheel of tech, the project roller coaster and more.">
 <meta property="og:url" content="https://sudheer179.github.io/portfolio/park.html">
-<meta property="og:image" content="https://sudheer179.github.io/portfolio/og-image-v2.png">
+<meta property="og:image" content="https://sudheer179.github.io/portfolio/og-image-v3.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#7cc8ff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -315,8 +315,8 @@ function projPop(p){openPop({kick:'Project Coaster · '+p.org,title:p.k,c:p.c,ic
   const a=[['Back to the park',()=>pop.close(),null,true],['Read the case study',null,'index.html#projects']];if(p.url)a.push(['Visit the live site ↗',null,p.url]);acts(b,a)}})}
 function balloonPop(bl){openPop({kick:'Skill Balloon',title:bl.k,c:bl.c,iconText:'✦',build:b=>{b.append(H('p','kid',bl.kid));b.append(H('h3','','In the basket'));const ul=H('ul','chipz');bl.list.forEach(([n,ic])=>{const li=H('li');if(ic){const im=H('img');im.src='icons/'+ic+'.svg';im.alt='';li.append(im)}li.append(n);ul.append(li)});b.append(ul);acts(b,[['Back to the park',()=>pop.close(),null,true],['All skills',null,'index.html#skills']])}})}
 function ticketPop(){openPop({kick:'Ticket Booth',title:"Grab Sudheer's resume",c:'#ffd166',iconText:'PDF',build:b=>{b.append(H('p','kid','Your free ticket! It is Sudheer\'s resume as a PDF.'));acts(b,[['Download resume',null,'Sudheer-Rao-Pulluri-Resume.pdf',true],['Back to the park',()=>pop.close()]]);b.querySelector('a').setAttribute('download','')}})}
-function prizePop(){openPop({kick:'Prize Booth',title:'Say hello to Sudheer',c:'#a8f0c6',iconText:'✉',build:b=>{b.append(H('p','kid','Everyone wins here! Send Sudheer a message about front-end roles or projects.'));const ul=H('ul');ul.append(H('li','','Email: sudheerrao179@gmail.com'),H('li','','LinkedIn: linkedin.com/in/sudeer-p-200569186'));b.append(ul);
-  acts(b,[['Email Sudheer',null,'mailto:sudheerrao179@gmail.com',true],['Open LinkedIn',null,'https://www.linkedin.com/in/sudeer-p-200569186'],['Back to the park',()=>pop.close()]])}})}
+function prizePop(){openPop({kick:'Prize Booth',title:'Say hello to Sudheer',c:'#a8f0c6',iconText:'✉',build:b=>{b.append(H('p','kid','Everyone wins here! Send Sudheer a message about front-end roles or projects.'));const ul=H('ul');ul.append(H('li','','Email: sudheerrao179@gmail.com'),H('li','','LinkedIn: linkedin.com/in/sudheer-pulluri-200569186'));b.append(ul);
+  acts(b,[['Email Sudheer',null,'mailto:sudheerrao179@gmail.com',true],['Open LinkedIn',null,'https://www.linkedin.com/in/sudheer-pulluri-200569186/'],['Back to the park',()=>pop.close()]])}})}
 function mapPop(){openPop({kick:'Park map',title:'Where do you want to go?',c:'#b9d9ff',iconText:'⌖',build:b=>{const ul=H('ul','map-list');
   const add=(label,sub,color,glyph,fn)=>{const li=H('li'),bt=H('button');bt.type='button';const i=H('i','',glyph);i.style.background=color;const d=H('span');d.append(label);d.append(H('small','',sub));bt.append(i,d);bt.addEventListener('click',()=>{pop.close();setTimeout(fn,80)});li.append(bt);ul.append(li)};
   TECH.forEach(t=>add('Ferris wheel: '+t.k,'Tech stack','#ff5c9a','◎',()=>techPop(t)));
