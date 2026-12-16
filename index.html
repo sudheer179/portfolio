@@ -887,8 +887,13 @@ html{background:var(--bg)}
 @supports not ((mask-composite:exclude) or (-webkit-mask-composite:xor)){.glow::before{display:none}}
 @supports not (color:color-mix(in srgb,red 50%,blue)){.jump,.side,.ohello,#play .side{background:var(--bg)}}
 @media (max-width:600px){.sugg{flex-wrap:wrap;overflow-x:hidden;overflow-y:auto;max-height:min(146px,26vh)}.sugg button{min-height:40px;font-size:.82rem;padding:0 12px}}
+
+/* calmer hierarchy: Tech Park is a small footer easter egg; anything off screen stops animating */
+footer .egg{color:var(--muted);font-weight:600}
+@media (hover:hover){footer .egg:hover{color:var(--ink)}}
+.offscreen,.offscreen *,.offscreen *::before,.offscreen *::after{animation-play-state:paused!important}
 </style>
-<script src="js/site.js?v=2026121505" defer></script>
+<script src="js/site.js?v=2026121506" defer></script>
 <script>
 /* Haptic tap: a short vibration on touch devices when a button or link is tapped.
    Android: navigator.vibrate. iPhone (iOS 18+): a hidden switch toggle, which makes Safari play its system tick. */
@@ -930,9 +935,8 @@ html{background:var(--bg)}
 <header class="bar">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Sudheer Rao Pulluri, back to top"><span class="mono" aria-hidden="true"><span>SP</span></span><span class="full">Sudheer Pulluri</span></a>
-    <a href="park.html" class="welcome-tab wt-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="10" r="7"/><path d="M12 3v14M5 10h14M7 5l10 10M17 5 7 15M8 21l4-4 4 4"/></svg><span>Welcome</span><span class="sr"> to Sudheer's Tech Park, a playful tour</span></a>
     <nav class="nav" id="nav" aria-label="Sections">
-      <a href="park.html" class="welcome-tab" aria-label="Welcome: visit Sudheer's Tech Park, a playful tour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="10" r="7"/><path d="M12 3v14M5 10h14M7 5l10 10M17 5 7 15M8 21l4-4 4 4"/></svg>Welcome</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#ux">UX &amp; UI</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#ux">UX &amp; UI</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
     </nav>
     <button class="icon-btn menu-btn" id="menuBtn" aria-controls="nav" aria-expanded="false" aria-label="Open menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
@@ -953,7 +957,6 @@ html{background:var(--bg)}
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
     <div>
-      <a href="park.html" class="park-banner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="10" r="7"/><path d="M12 3v14M5 10h14M7 5l10 10M17 5 7 15M8 21l4-4 4 4"/></svg><span><b>Welcome!</b> Visit my Tech Park</span><span class="arr" aria-hidden="true">→</span></a>
       <p class="greet" id="greet" hidden></p>
       <p class="hello rise"><b aria-hidden="true"></b>Senior UI Developer at St. Jude Children's Research Hospital</p>
       <h1 id="hero-name" class="rise" style="--d:.08s"><span class="line"><span class="wd" style="--wdel:.1s;--wdur:.34s"><span class="ink">Sudheer</span></span> <span class="wd" style="--wdel:.44s;--wdur:.22s"><span class="ink">Rao</span></span></span> <span class="line"><span class="wd" style="--wdel:.66s;--wdur:.34s"><span class="ink grad-text">Pulluri</span></span></span></h1>
@@ -964,7 +967,6 @@ html{background:var(--bg)}
         <a class="btn btn-ghost" href="#contact">Get in touch</a>
         <a class="btn btn-ghost" href="Sudheer-Rao-Pulluri-Resume.pdf" download>Download resume <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="dl"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
       </div>
-      <button class="tour-btn rise" id="tourBtn" type="button" style="--d:.36s"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg></span><span>Take a 30-second tour</span></button>
       <ul class="stats rise" style="--d:.4s" aria-label="At a glance">
         <li><b>10+ years</b><span>Front-end experience</span></li>
         <li><b>WCAG 2.1 AA</b><span>Accessibility</span></li>
@@ -1505,7 +1507,9 @@ html{background:var(--bg)}
 <button type="button" class="x" id="csClose" aria-label="Close case study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="cs-body" id="csBody" tabindex="0" role="region" aria-label="Case study details"></div>
 </dialog>
-<footer><div class="wrap"><span>© <span id="yr">2026</span> Sudheer Rao Pulluri</span><a href="#top">Back to top ↑</a></div></footer>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Sudheer Rao Pulluri</span>
+<a href="park.html" class="egg">Tech Park <span aria-hidden="true">🎡</span><span class="sr"> (a playful tour of the portfolio)</span></a>
+<a href="#top">Back to top ↑</a></div></footer>
 
 <script data-goatcounter="https://sudheer179.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
