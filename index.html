@@ -905,8 +905,23 @@ footer .egg{color:var(--muted);font-weight:600}
 }
 /* very small phones: let long section headings scale so a word like "engineering" never runs off screen */
 .head h2{font-size:min(clamp(2.1rem,5vw,3.4rem),9.6vw)}
+
+/* About: judgment and working style, with evidence */
+.about-lead{max-width:62ch;margin:0 0 clamp(24px,4vw,40px);font-size:clamp(1.08rem,1.5vw,1.25rem);line-height:1.6}
+.practice{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.pr{position:relative;padding:22px 22px 20px;border-radius:20px;border:1px solid var(--line);background:var(--card);overflow:hidden}
+.pr::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c)}
+.pr h3{margin:0 0 8px;font:700 1.08rem/1.3 var(--f-d);color:var(--ink)}
+.pr p{margin:0;color:var(--muted);font-size:.98rem;line-height:1.6}
+.pr.wide{grid-column:1/-1}
+@media print{.practice{display:block}.pr{border:0;padding:0 0 8pt;break-inside:avoid}.pr::before{display:none}}
+.pr-tog{all:unset;box-sizing:border-box;display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;font:inherit;color:inherit}
+.pr-tog svg{width:20px;height:20px;flex:none;color:var(--c);transition:transform .25s}
+.pr-tog[aria-expanded="true"] svg{transform:rotate(180deg)}
+.pr-tog:focus-visible{outline:3px solid var(--cyan);outline-offset:4px;border-radius:8px}
+@media (max-width:600px){.practice{gap:10px}.pr{padding:10px 18px}.pr h3{margin:0}.pr.open p{margin:2px 0 12px}}
 </style>
-<script src="js/site.js?v=2026121507" defer></script>
+<script src="js/site.js?v=2026121508" defer></script>
 <script>
 /* Haptic tap: a short vibration on touch devices when a button or link is tapped.
    Android: navigator.vibrate. iPhone (iOS 18+): a hidden switch toggle, which makes Safari play its system tick. */
@@ -1044,25 +1059,24 @@ footer .egg{color:var(--muted);font-weight:600}
 
 <section class="band" id="about" aria-labelledby="about-h">
   <div class="wrap">
-    <div class="head reveal"><span class="kick">About me</span><h2 id="about-h">Interfaces that are fast, accessible and a pleasure to use</h2></div>
-    <div class="about">
-      <div class="reveal">
-        <p>I'm a senior front-end developer with 10+ years of experience, mostly in React and Angular, plus Vue and React Native. I've worked on healthcare, retail, and insurance products, and accessibility (WCAG 2.1 AA) has been a constant in all of them.</p>
-        <p>Day to day that means TypeScript, Redux or NgRx, component libraries in Storybook, and wiring UIs to REST and GraphQL APIs. I'm comfortable going into the Node.js or Spring Boot layer when the API isn't giving the front end what it needs, and I've shipped through CI/CD on AWS, Azure, and GCP. I also use Claude AI and GitHub Copilot for scaffolding, refactors, and test writing.</p>
-      </div>
-      <dl class="facts glow tilt reveal" style="--d:.1s">
-        <div><dt>Experience</dt>
-<dd>10+ years</dd></div>
-        <div><dt>Current role</dt>
-<dd>Senior UI Developer</dd></div>
-        <div><dt>Industries</dt>
-<dd>Healthcare, Retail, Insurance</dd></div>
-        <div><dt>Accessibility</dt>
-<dd>WCAG 2.1 AA</dd></div>
-        <div><dt>Cloud</dt>
-<dd>AWS · Azure · GCP</dd></div>
-      </dl>
-    </div>
+    <div class="head reveal"><span class="kick">About me</span><h2 id="about-h">How I work</h2></div>
+    <p class="about-lead reveal">For the past decade I have built customer-facing and internal products in healthcare, retail, and insurance. My strongest work sits where product design, accessibility, and front-end architecture meet: reusable components, predictable state, measurable performance, and interfaces that remain usable under real-world constraints.</p>
+    <ul class="practice">
+      <li class="pr wide reveal" style="--c:var(--pink)"><h3>Product areas</h3>
+        <p>Healthcare at St. Jude, LabCorp, Intermountain and Baxter; retail at Shake Shack; insurance at Progressive. Donor-facing giving pages, in-store ordering, clinician tools, mobile apps and internal admin screens.</p></li>
+      <li class="pr reveal" style="--c:var(--violet)"><h3>Design systems</h3>
+        <p>Own the reusable React component library behind every St. Jude giving page, built from the design team's Figma files. Introduced Storybook and Chromatic so each component is reviewed in isolation, and mapped the Figma design tokens to a shared Tailwind config.</p></li>
+      <li class="pr reveal" style="--c:var(--cyan)"><h3>Accessibility practice</h3>
+        <p>Took the St. Jude app to WCAG 2.1 AA, with Jest and React Testing Library covering the checks. Mobile-first by default: breakpoints and touch targets designed for phone donors first, then scaled up.</p></li>
+      <li class="pr reveal" style="--c:var(--orange)"><h3>Performance</h3>
+        <p>Lighthouse CI tracks Core Web Vitals in the St. Jude pipeline, with LCP and CLS fixed through image optimization, code splitting and lazy loading. Earlier: lazy loading and AOT to cut LabCorp's initial load, and virtual scroll so Baxter's tree of thousands of device nodes still scrolled smoothly.</p></li>
+      <li class="pr reveal" style="--c:var(--lime)"><h3>API collaboration</h3>
+        <p>Node.js/Express backend-for-frontend and gateway layers that turned several calls per screen into one at St. Jude, Shake Shack and LabCorp; a REST-to-GraphQL move with Apollo Client at Shake Shack; and Spring Boot endpoints when the front end needs them, so features don't wait on a backend ticket.</p></li>
+      <li class="pr reveal" style="--c:var(--pink)"><h3>Cloud deployments</h3>
+        <p>The St. Jude UI and its Spring Boot services ship through GitHub Actions and Azure DevOps pipelines that build, test and containerize each change with Docker, then release to AWS, Azure and GCP (Kubernetes on GKE) with staged dev, QA and prod promotions and quick rollbacks. At Intermountain: serverless Node.js APIs on AWS Lambda and API Gateway.</p></li>
+      <li class="pr reveal" style="--c:var(--violet)"><h3>AI-assisted delivery</h3>
+        <p>Brought Claude AI and GitHub Copilot into the St. Jude team's workflow for scaffolding, refactors and unit tests. It took roughly a third off the routine work, leaving more time for usability and the details of the giving experience.</p></li>
+    </ul>
   </div>
 </section>
 
